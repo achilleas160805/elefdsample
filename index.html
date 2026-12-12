@@ -8,7 +8,7 @@
     <!-- Γραμματοσειρά Manrope (Πλήρης υποστήριξη ελληνικών) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
     
     <style>
         /* ==========================================================================
@@ -31,7 +31,6 @@
             
             /* Επαγγελματική καμπύλη επιβράδυνσης (Luxury easing) */
             --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-            --transition-speed: 0.55s;
         }
 
         /* ==========================================================================
@@ -93,7 +92,7 @@
             -webkit-backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--color-border);
             z-index: 1000;
-            transition: transform 0.4s var(--ease-luxury), background-color 0.3s ease;
+            transition: background-color 0.3s ease;
         }
 
         .header-container {
@@ -190,7 +189,7 @@
             padding: 10px 20px;
             border: 1px solid var(--color-navy);
             background-color: transparent;
-            transition: background-color 0.35s var(--ease-luxury), color 0.35s var(--ease-luxury), border-color 0.35s var(--ease-luxury);
+            transition: background-color 0.35s var(--ease-luxury), color 0.35s var(--ease-luxury);
         }
 
         .header-phone:hover {
@@ -221,7 +220,6 @@
             will-change: transform, opacity;
         }
 
-        /* Κατάσταση Ανοιχτού Burger */
         .burger-btn.is-open .burger-line:nth-child(1) {
             transform: translateY(8.25px) rotate(45deg);
         }
@@ -271,7 +269,6 @@
             letter-spacing: 0.05em;
             color: var(--color-navy);
             padding: 6px 16px;
-            position: relative;
             transition: color 0.3s ease;
         }
 
@@ -281,292 +278,271 @@
         }
 
         /* ==========================================================================
-           ΣΚΗΝΗ ΠΕΡΙΕΧΟΜΕΝΟΥ & ΜΕΤΑΒΑΣΕΙΣ ΣΕΛΙΔΩΝ
+           ΜΟΝΟΣΕΛΙΔΗ ΔΟΜΗ (CONTINUOUS SMOOTH SCROLL)
            ========================================================================== */
         .main-stage {
             flex: 1;
-            padding-top: calc(var(--header-height) + 64px);
-            padding-bottom: 96px;
+            padding-top: var(--header-height);
         }
 
-        .page-view {
-            display: none;
-            opacity: 0;
+        .single-page-section {
+            min-height: 75vh;
+            padding: 110px 0;
+            border-bottom: 1px solid var(--color-border);
+            scroll-margin-top: var(--header-height);
         }
 
-        .page-view.active-view {
-            display: block;
-            animation: viewFadeIn 0.6s var(--ease-luxury) forwards;
+        .single-page-section:last-of-type {
+            border-bottom: none;
         }
 
-        @keyframes viewFadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Στοιχεία που αποκαλύπτονται ομαλά */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(18px);
-            will-change: transform, opacity;
-        }
-
-        .active-view .reveal-item {
-            animation: itemReveal 0.7s var(--ease-luxury) forwards;
-        }
-
-        .active-view .delay-1 {
-            animation-delay: 0.12s;
-        }
-
-        .active-view .delay-2 {
-            animation-delay: 0.24s;
-        }
-
-        @keyframes itemReveal {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ==========================================================================
-           ΑΡΧΙΤΕΚΤΟΝΙΚΑ ΔΙΑΤΑΓΜΑΤΑ (GRIDS) & PLACEHOLDERS ΧΩΡΙΣ ΚΕΙΜΕΝΟ/ΦΩΤΟ
-           ========================================================================== */
         .eyebrow-tag {
             display: inline-block;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
             letter-spacing: 0.18em;
             text-transform: uppercase;
             color: var(--color-sky);
-            margin-bottom: 24px;
+            margin-bottom: 48px;
             padding-bottom: 8px;
             border-bottom: 1px solid var(--color-sky);
         }
 
-        .editorial-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: start;
-        }
-
-        .bio-layout {
-            grid-template-columns: 0.85fr 1.15fr;
-        }
-
-        .divider-line {
-            width: 100%;
-            height: 1px;
-            background-color: var(--color-border);
-            margin: 72px 0;
-        }
-
-        .three-col-gallery {
+        /* ==========================================================================
+           ΥΠΗΡΕΣΙΕΣ: ΠΛΕΓΜΑ ΜΙΚΡΩΝ ΚΑΡΤΩΝ (ΧΩΡΙΣ ΔΙΑΡΚΕΙΑ)
+           ========================================================================== */
+        .services-cards-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+            gap: 20px;
         }
 
-        /* Καθαρά Αρχιτεκτονικά Πλαίσια Υποδοχής (Placeholders) */
-        .placeholder-block,
-        .media-slot,
-        .slot-row,
-        .service-title-slot,
-        .service-desc-slot,
-        .review-quote-slot,
-        .review-author-slot,
-        .contact-value-slot {
-            position: relative;
-            background-color: var(--color-offwhite);
+        .service-card-btn {
+            appearance: none;
+            -webkit-appearance: none;
+            font-family: var(--font-main);
+            text-align: left;
+            background-color: var(--color-white);
             border: 1px solid var(--color-border);
+            border-left: 2px solid var(--color-navy);
+            padding: 24px 26px;
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            transition: transform 0.35s var(--ease-luxury), border-color 0.35s ease, background-color 0.35s ease;
+            will-change: transform;
+        }
+
+        .service-card-btn:hover {
+            background-color: var(--color-offwhite);
+            border-color: var(--color-sky);
+            border-left-color: var(--color-sky);
+            transform: translateY(-2px);
+        }
+
+        .service-card-btn:active {
+            transform: scale(0.99);
+        }
+
+        .service-card-title {
+            font-size: 0.98rem;
+            font-weight: 500;
+            line-height: 1.45;
+            color: var(--color-navy);
+            letter-spacing: 0.01em;
+        }
+
+        /* Καθαρός γεωμετρικός δείκτης + με CSS (χωρίς SVG/emoji) */
+        .service-card-plus {
+            position: relative;
+            flex-shrink: 0;
+            width: 14px;
+            height: 14px;
+            opacity: 0.55;
+            transition: opacity 0.3s ease, transform 0.35s var(--ease-luxury);
+        }
+
+        .service-card-plus::before,
+        .service-card-plus::after {
+            content: '';
+            position: absolute;
+            background-color: var(--color-sky);
+        }
+
+        .service-card-plus::before {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1.5px;
+            transform: translateY(-50%);
+        }
+
+        .service-card-plus::after {
+            left: 50%;
+            top: 0;
+            width: 1.5px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+
+        .service-card-btn:hover .service-card-plus {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+
+        /* ==========================================================================
+           CENTERED ZOOM MODAL ΓΙΑ ΠΛΗΡΟΦΟΡΙΕΣ ΥΠΗΡΕΣΙΑΣ (60FPS GPU)
+           ========================================================================== */
+        .service-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(11, 31, 58, 0.48);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1200;
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 20px;
-            transition: border-color 0.35s ease, background-color 0.35s ease;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s var(--ease-luxury), visibility 0.4s;
+            will-change: opacity;
         }
 
-        .placeholder-block:hover,
-        .media-slot:hover,
-        .slot-row:hover,
-        .service-title-slot:hover,
-        .service-desc-slot:hover,
-        .review-quote-slot:hover,
-        .review-author-slot:hover,
-        .contact-value-slot:hover {
-            border-color: var(--color-sky);
+        .service-modal-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
         }
 
-        .placeholder-block::before,
-        .media-slot::before,
-        .slot-row::before,
-        .service-title-slot::before,
-        .service-desc-slot::before,
-        .review-quote-slot::before,
-        .review-author-slot::before,
-        .contact-value-slot::before {
-            content: attr(data-label);
-            font-size: 0.8rem;
-            letter-spacing: 0.06em;
-            color: var(--color-navy-muted);
-            opacity: 0.75;
-        }
-
-        /* Διαστάσεις Placeholders */
-        .title-slot {
-            min-height: 90px;
-            margin-bottom: 24px;
-            border-left: 2px solid var(--color-navy);
-        }
-
-        .subtitle-slot {
-            min-height: 64px;
-            max-width: 680px;
-            margin-bottom: 48px;
-        }
-
-        .body-slot {
-            min-height: 180px;
-            margin-bottom: 32px;
-        }
-
-        .body-slot.large {
-            min-height: 220px;
-        }
-
-        /* Αναλογίες Εικόνων */
-        .ratio-4-5 { aspect-ratio: 4 / 5; width: 100%; }
-        .ratio-3-4 { aspect-ratio: 3 / 4; width: 100%; }
-        .ratio-3-2 { aspect-ratio: 3 / 2; width: 100%; }
-        .ratio-square { aspect-ratio: 1 / 1; width: 100%; }
-
-        /* Κομψό Link Ενέργειας (Χωρίς στρογγυλεμένα κουμπιά) */
-        .editorial-link {
-            display: inline-block;
-            font-size: 0.9rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--color-navy);
-            padding: 14px 28px;
+        .service-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 580px;
+            background-color: var(--color-white);
             border: 1px solid var(--color-navy);
-            transition: background-color 0.35s var(--ease-luxury), color 0.35s var(--ease-luxury);
+            border-top: 3px solid var(--color-sky);
+            padding: 48px 44px;
+            transform: scale(0.92);
+            opacity: 0;
+            transition: transform 0.45s var(--ease-luxury), opacity 0.4s var(--ease-luxury);
+            will-change: transform, opacity;
         }
 
-        .editorial-link:hover {
+        .service-modal-backdrop.is-open .service-modal-card {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Καθαρό γεωμετρικό X με CSS (δύο γραμμές 1.5px, χωρίς SVG) */
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--color-border);
+        }
+
+        .modal-close-btn::before,
+        .modal-close-btn::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 1.5px;
             background-color: var(--color-navy);
-            color: var(--color-white);
+            transition: background-color 0.3s ease;
         }
 
-        /* Βιογραφικό Timeline Slots */
-        .timeline-slots {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
+        .modal-close-btn::before {
+            transform: rotate(45deg);
         }
 
-        .slot-row {
-            min-height: 54px;
-            justify-content: flex-start;
-            border-left: 2px solid var(--color-sky);
+        .modal-close-btn::after {
+            transform: rotate(-45deg);
         }
 
-        /* Υπηρεσίες Λίστα */
-        .services-architectural-list {
-            border-top: 1px solid var(--color-navy);
+        .modal-close-btn:hover::before,
+        .modal-close-btn:hover::after {
+            background-color: var(--color-sky);
         }
 
-        .service-row {
-            display: grid;
-            grid-template-columns: 0.4fr 0.6fr;
-            gap: 32px;
-            padding: 28px 0;
-            border-bottom: 1px solid var(--color-border);
+        .modal-category-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--color-sky);
+            margin-bottom: 12px;
         }
 
-        .service-title-slot {
-            min-height: 56px;
-            justify-content: flex-start;
-            background-color: var(--color-white);
-            border-color: var(--color-sky-light);
+        .modal-service-heading {
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--color-navy);
+            padding-right: 32px;
         }
 
-        .service-desc-slot {
-            min-height: 72px;
-            justify-content: flex-start;
+        .modal-accent-rule {
+            width: 48px;
+            height: 1.5px;
+            background-color: var(--color-sky);
+            margin: 22px 0 24px 0;
         }
 
-        /* Αξιολογήσεις Grid */
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
+        .modal-service-description {
+            font-size: 1.02rem;
+            font-weight: 400;
+            line-height: 1.75;
+            color: var(--color-navy-muted);
         }
 
-        .review-card {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            padding: 28px;
-            border: 1px solid var(--color-border);
-            background-color: var(--color-white);
-        }
-
-        .review-quote-slot {
-            min-height: 160px;
-        }
-
-        .review-author-slot {
-            min-height: 44px;
-            border-left: 2px solid var(--color-sky);
-        }
-
-        /* Επικοινωνία */
-        .contact-details-table {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
+        /* ==========================================================================
+           ΕΠΙΚΟΙΝΩΝΙΑ (ΜΟΝΟ ΤΟ ΤΗΛΕΦΩΝΟ - 2η ΚΑΙ ΤΕΛΕΥΤΑΙΑ ΕΜΦΑΝΙΣΗ)
+           ========================================================================== */
+        .contact-minimal-block {
             margin-top: 16px;
         }
 
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--color-border);
-        }
-
         .contact-label {
+            display: block;
             font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--color-sky);
-        }
-
-        .contact-value-slot {
-            min-height: 48px;
-            justify-content: flex-start;
+            margin-bottom: 10px;
         }
 
         .contact-phone-link {
-            font-size: 1.35rem;
+            display: inline-block;
+            font-size: 1.65rem;
             font-weight: 700;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             color: var(--color-navy);
-            transition: color 0.3s ease;
+            padding: 12px 24px;
+            border: 1px solid var(--color-navy);
+            transition: background-color 0.35s var(--ease-luxury), color 0.35s var(--ease-luxury);
         }
 
         .contact-phone-link:hover {
-            color: var(--color-sky);
+            background-color: var(--color-navy);
+            color: var(--color-white);
         }
 
         /* ==========================================================================
@@ -599,24 +575,12 @@
                 display: flex;
             }
 
-            .editorial-grid,
-            .bio-layout {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .three-col-gallery,
-            .reviews-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .service-row {
-                grid-template-columns: 1fr;
-                gap: 16px;
+            .services-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             :root {
                 --header-height: 78px;
             }
@@ -624,6 +588,11 @@
             .container,
             .header-container {
                 padding: 0 20px;
+            }
+
+            .single-page-section {
+                padding: 80px 0;
+                min-height: 60vh;
             }
 
             .brand-name {
@@ -643,6 +612,24 @@
                 gap: 16px;
             }
 
+            .services-cards-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .service-card-btn {
+                padding: 20px;
+                min-height: 76px;
+            }
+
+            .service-modal-card {
+                padding: 36px 24px;
+            }
+
+            .modal-service-heading {
+                font-size: 1.25rem;
+            }
+
             .footer-inner {
                 flex-direction: column;
                 gap: 12px;
@@ -656,7 +643,7 @@
     <!-- ΕΠΙΚΕΦΑΛΙΔΑ / NAVIGATION -->
     <header class="site-header" id="siteHeader">
         <div class="header-container">
-            <a href="#iatreio" class="brand-identity" data-nav="iatreio">
+            <a href="#iatreio" class="brand-identity" data-scroll="iatreio">
                 <span class="brand-name">ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ</span>
                 <span class="brand-title">ΧΕΙΡΟΥΡΓΟΣ ΟΦΘΑΛΜΙΑΤΡΟΣ</span>
             </a>
@@ -664,11 +651,11 @@
             <!-- Desktop Menu (Χωρίς αρίθμηση) -->
             <nav class="desktop-nav" aria-label="Κύρια Πλοήγηση">
                 <ul>
-                    <li><a href="#iatreio" class="nav-link active" data-nav="iatreio">Ιατρείο</a></li>
-                    <li><a href="#viografiko" class="nav-link" data-nav="viografiko">Βιογραφικό</a></li>
-                    <li><a href="#ypiresies" class="nav-link" data-nav="ypiresies">Υπηρεσίες</a></li>
-                    <li><a href="#axiologiseis" class="nav-link" data-nav="axiologiseis">Αξιολογήσεις</a></li>
-                    <li><a href="#epikoinonia" class="nav-link" data-nav="epikoinonia">Επικοινωνία</a></li>
+                    <li><a href="#iatreio" class="nav-link active" data-scroll="iatreio">Ιατρείο</a></li>
+                    <li><a href="#viografiko" class="nav-link" data-scroll="viografiko">Βιογραφικό</a></li>
+                    <li><a href="#ypiresies" class="nav-link" data-scroll="ypiresies">Υπηρεσίες</a></li>
+                    <li><a href="#axiologiseis" class="nav-link" data-scroll="axiologiseis">Αξιολογήσεις</a></li>
+                    <li><a href="#epikoinonia" class="nav-link" data-scroll="epikoinonia">Επικοινωνία</a></li>
                 </ul>
             </nav>
 
@@ -689,161 +676,142 @@
     <div class="mobile-menu-overlay" id="mobileMenu" aria-hidden="true">
         <nav class="mobile-nav">
             <ul>
-                <li><a href="#iatreio" class="mobile-link active" data-nav="iatreio">Ιατρείο</a></li>
-                <li><a href="#viografiko" class="mobile-link" data-nav="viografiko">Βιογραφικό</a></li>
-                <li><a href="#ypiresies" class="mobile-link" data-nav="ypiresies">Υπηρεσίες</a></li>
-                <li><a href="#axiologiseis" class="mobile-link" data-nav="axiologiseis">Αξιολογήσεις</a></li>
-                <li><a href="#epikoinonia" class="mobile-link" data-nav="epikoinonia">Επικοινωνία</a></li>
+                <li><a href="#iatreio" class="mobile-link active" data-scroll="iatreio">Ιατρείο</a></li>
+                <li><a href="#viografiko" class="mobile-link" data-scroll="viografiko">Βιογραφικό</a></li>
+                <li><a href="#ypiresies" class="mobile-link" data-scroll="ypiresies">Υπηρεσίες</a></li>
+                <li><a href="#axiologiseis" class="mobile-link" data-scroll="axiologiseis">Αξιολογήσεις</a></li>
+                <li><a href="#epikoinonia" class="mobile-link" data-scroll="epikoinonia">Επικοινωνία</a></li>
             </ul>
         </nav>
     </div>
 
-    <!-- ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ (SINGLE PAGE VIEWS ΜΕ SMOOTH TRANSITIONS) -->
+    <!-- ΜΟΝΟΣΕΛΙΔΟ ΚΥΡΙΟ ΠΕΡΙΕΧΟΜΕΝΟ -->
     <main class="main-stage">
 
-        <!-- 1. ΣΕΛΙΔΑ: ΙΑΤΡΕΙΟ -->
-        <section id="iatreio" class="page-view active-view">
+        <!-- 1. ΕΝΟΤΗΤΑ: ΙΑΤΡΕΙΟ (ΚΕΝΟΣ ΛΕΥΚΟΣ ΧΩΡΟΣ) -->
+        <section id="iatreio" class="single-page-section">
             <div class="container">
-                <div class="editorial-grid hero-layout">
-                    <div class="col-text reveal-item">
-                        <span class="eyebrow-tag">Ιατρείο</span>
-                        <div class="placeholder-block title-slot" data-label="Τίτλος & Εισαγωγικό Κείμενο Ιατρείου"></div>
-                        <div class="placeholder-block body-slot" data-label="Περιγραφή Χώρου & Εξοπλισμού"></div>
-                        <div class="action-row">
-                            <a href="#epikoinonia" class="editorial-link" data-nav="epikoinonia">Στοιχεία Επικοινωνίας</a>
-                        </div>
-                    </div>
-                    <div class="col-media reveal-item delay-1">
-                        <div class="media-slot ratio-4-5" data-label="Κεντρική Φωτογραφία Ιατρείου"></div>
-                    </div>
-                </div>
+                <span class="eyebrow-tag">Ιατρείο</span>
+            </div>
+        </section>
 
-                <div class="divider-line"></div>
+        <!-- 2. ΕΝΟΤΗΤΑ: ΒΙΟΓΡΑΦΙΚΟ (ΚΕΝΟΣ ΛΕΥΚΟΣ ΧΩΡΟΣ) -->
+        <section id="viografiko" class="single-page-section">
+            <div class="container">
+                <span class="eyebrow-tag">Βιογραφικό</span>
+            </div>
+        </section>
 
-                <div class="three-col-gallery reveal-item delay-2">
-                    <div class="media-slot ratio-3-2" data-label="Χώρος Αναμονής"></div>
-                    <div class="media-slot ratio-3-2" data-label="Εξεταστήριο"></div>
-                    <div class="media-slot ratio-3-2" data-label="Διαγνωστικός Εξοπλισμός"></div>
+        <!-- 3. ΕΝΟΤΗΤΑ: ΥΠΗΡΕΣΙΕΣ (14 ΜΙΚΡΕΣ ΚΑΡΤΕΣ ΜΕ ZOOM MODAL) -->
+        <section id="ypiresies" class="single-page-section">
+            <div class="container">
+                <span class="eyebrow-tag">Υπηρεσίες</span>
+
+                <div class="services-cards-grid" id="servicesGrid">
+                    <button type="button" class="service-card-btn" data-service-index="0">
+                        <span class="service-card-title">Απλή επίσκεψη</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="1">
+                        <span class="service-card-title">Διαθλαστικός έλεγχος και χορήγηση γυαλιών</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="2">
+                        <span class="service-card-title">Παιδοφθαλμολογικός έλεγχος</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="3">
+                        <span class="service-card-title">Πιστοποιητικά/Βεβαιώσεις</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="4">
+                        <span class="service-card-title">Βεβαίωση για δίπλωμα οδήγησης</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="5">
+                        <span class="service-card-title">Ηλεκτρονική συνταγογράφηση</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="6">
+                        <span class="service-card-title">Εξέταση διαβητικής αμφιβληστροειδοπάθειας - ωχροπάθεια</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="7">
+                        <span class="service-card-title">Εξέταση γλαυκώματος</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="8">
+                        <span class="service-card-title">Εξέταση οφθαλμικής επιφάνειας (Βλεφαρίτιδας - Ξηροφθαλμίας)</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="9">
+                        <span class="service-card-title">Laser μυωπίας, υπερμετρωπίας, αστιγματισμού</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="10">
+                        <span class="service-card-title">Laser/επέμβαση πρεσβυωπίας</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="11">
+                        <span class="service-card-title">Εγχείρηση καταρράκτη</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="12">
+                        <span class="service-card-title">Αναίμακτη Βλεφαροπλαστική- Αισθητική Οφθαλμολογία</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
+
+                    <button type="button" class="service-card-btn" data-service-index="13">
+                        <span class="service-card-title">Αναίμακτη αφαίρεση μορφωμάτων</span>
+                        <span class="service-card-plus" aria-hidden="true"></span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- 2. ΣΕΛΙΔΑ: ΒΙΟΓΡΑΦΙΚΟ -->
-        <section id="viografiko" class="page-view">
+        <!-- 4. ΕΝΟΤΗΤΑ: ΑΞΙΟΛΟΓΗΣΕΙΣ (ΚΕΝΟΣ ΛΕΥΚΟΣ ΧΩΡΟΣ) -->
+        <section id="axiologiseis" class="single-page-section">
             <div class="container">
-                <div class="editorial-grid bio-layout">
-                    <div class="col-media reveal-item">
-                        <div class="media-slot ratio-3-4" data-label="Πορτραίτο Ιατρού"></div>
-                    </div>
-                    <div class="col-text reveal-item delay-1">
-                        <span class="eyebrow-tag">Βιογραφικό</span>
-                        <div class="placeholder-block title-slot" data-label="Ονοματεπώνυμο & Ειδικότητα"></div>
-                        <div class="placeholder-block body-slot large" data-label="Ακαδημαϊκή Πορεία, Εξειδίκευση & Κλινική Εμπειρία"></div>
-                        
-                        <div class="timeline-slots">
-                            <div class="slot-row" data-label="Σπουδές / Τίτλοι"></div>
-                            <div class="slot-row" data-label="Μετεκπαίδευση"></div>
-                            <div class="slot-row" data-label="Επιστημονικές Εταιρείες"></div>
-                        </div>
-                    </div>
-                </div>
+                <span class="eyebrow-tag">Αξιολογήσεις</span>
             </div>
         </section>
 
-        <!-- 3. ΣΕΛΙΔΑ: ΥΠΗΡΕΣΙΕΣ -->
-        <section id="ypiresies" class="page-view">
+        <!-- 5. ΕΝΟΤΗΤΑ: ΕΠΙΚΟΙΝΩΝΙΑ (ΜΟΝΟ ΤΟ ΤΗΛΕΦΩΝΟ - ΧΩΡΙΣ ΦΟΡΜΑ) -->
+        <section id="epikoinonia" class="single-page-section">
             <div class="container">
-                <div class="section-header-clean reveal-item">
-                    <span class="eyebrow-tag">Υπηρεσίες</span>
-                    <div class="placeholder-block subtitle-slot" data-label="Εισαγωγική Παράγραφος Υπηρεσιών"></div>
-                </div>
+                <span class="eyebrow-tag">Επικοινωνία</span>
 
-                <div class="services-architectural-list reveal-item delay-1">
-                    <article class="service-row">
-                        <div class="service-title-slot" data-label="Τίτλος Υπηρεσίας Α"></div>
-                        <div class="service-desc-slot" data-label="Αναλυτική περιγραφή εξέτασης / επέμβασης"></div>
-                    </article>
-                    <article class="service-row">
-                        <div class="service-title-slot" data-label="Τίτλος Υπηρεσίας Β"></div>
-                        <div class="service-desc-slot" data-label="Αναλυτική περιγραφή εξέτασης / επέμβασης"></div>
-                    </article>
-                    <article class="service-row">
-                        <div class="service-title-slot" data-label="Τίτλος Υπηρεσίας Γ"></div>
-                        <div class="service-desc-slot" data-label="Αναλυτική περιγραφή εξέτασης / επέμβασης"></div>
-                    </article>
-                    <article class="service-row">
-                        <div class="service-title-slot" data-label="Τίτλος Υπηρεσίας Δ"></div>
-                        <div class="service-desc-slot" data-label="Αναλυτική περιγραφή εξέτασης / επέμβασης"></div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. ΣΕΛΙΔΑ: ΑΞΙΟΛΟΓΗΣΕΙΣ -->
-        <section id="axiologiseis" class="page-view">
-            <div class="container">
-                <div class="section-header-clean reveal-item">
-                    <span class="eyebrow-tag">Αξιολογήσεις</span>
-                    <div class="placeholder-block subtitle-slot" data-label="Εισαγωγή Ενότητας Αξιολογήσεων"></div>
-                </div>
-
-                <div class="reviews-grid reveal-item delay-1">
-                    <div class="review-card">
-                        <div class="review-quote-slot" data-label="Κείμενο Αξιολόγησης Ασθενούς"></div>
-                        <div class="review-author-slot" data-label="Όνομα / Αρχικά"></div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-quote-slot" data-label="Κείμενο Αξιολόγησης Ασθενούς"></div>
-                        <div class="review-author-slot" data-label="Όνομα / Αρχικά"></div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-quote-slot" data-label="Κείμενο Αξιολόγησης Ασθενούς"></div>
-                        <div class="review-author-slot" data-label="Όνομα / Αρχικά"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. ΣΕΛΙΔΑ: ΕΠΙΚΟΙΝΩΝΙΑ (ΜΟΝΟ ΣΤΟΙΧΕΙΑ, ΧΩΡΙΣ ΦΟΡΜΑ) -->
-        <section id="epikoinonia" class="page-view">
-            <div class="container">
-                <div class="editorial-grid contact-layout">
-                    <div class="col-info reveal-item">
-                        <span class="eyebrow-tag">Επικοινωνία</span>
-                        <div class="placeholder-block title-slot" data-label="Τίτλος Ενότητας Επικοινωνίας"></div>
-
-                        <div class="contact-details-table">
-                            <div class="contact-item">
-                                <span class="contact-label">Διεύθυνση</span>
-                                <div class="contact-value-slot" data-label="Οδός, Αριθμός, Πόλη, Τ.Κ."></div>
-                            </div>
-                            
-                            <!-- 2η και τελευταία εμφάνιση του τηλεφώνου -->
-                            <div class="contact-item">
-                                <span class="contact-label">Τηλέφωνο</span>
-                                <a href="tel:+302310000000" class="contact-phone-link">2310 000 000</a>
-                            </div>
-
-                            <div class="contact-item">
-                                <span class="contact-label">Email</span>
-                                <div class="contact-value-slot" data-label="info@example.gr"></div>
-                            </div>
-
-                            <div class="contact-item">
-                                <span class="contact-label">Ωράριο Λειτουργίας</span>
-                                <div class="contact-value-slot" data-label="Ημέρες & Ώρες Δέχεται"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-map reveal-item delay-1">
-                        <div class="media-slot ratio-square" data-label="Χάρτης Τοποθεσίας Ιατρείου"></div>
-                    </div>
+                <div class="contact-minimal-block">
+                    <span class="contact-label">Τηλέφωνο</span>
+                    <a href="tel:+302310000000" class="contact-phone-link">2310 000 000</a>
                 </div>
             </div>
         </section>
 
     </main>
+
+    <!-- MODAL ΖΟΥΜ ΣΤΟ ΚΕΝΤΡΟ ΓΙΑ ΠΛΗΡΟΦΟΡΙΕΣ ΥΠΗΡΕΣΙΑΣ -->
+    <div class="service-modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalServiceTitle" aria-hidden="true">
+        <div class="service-modal-card">
+            <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Κλείσιμο παραθύρου"></button>
+            <span class="modal-category-label">Υπηρεσίες Ιατρείου</span>
+            <h3 class="modal-service-heading" id="modalServiceTitle"></h3>
+            <div class="modal-accent-rule"></div>
+            <p class="modal-service-description" id="modalServiceDesc"></p>
+        </div>
+    </div>
 
     <!-- ΔΙΑΚΡΙΤΙΚΟ FOOTER -->
     <footer class="site-footer">
@@ -857,13 +825,87 @@
         document.addEventListener('DOMContentLoaded', () => {
             const burgerBtn = document.getElementById('burgerBtn');
             const mobileMenu = document.getElementById('mobileMenu');
-            const navLinks = document.querySelectorAll('[data-nav]');
-            const pageViews = document.querySelectorAll('.page-view');
+            const scrollLinks = document.querySelectorAll('[data-scroll]');
+            const sections = document.querySelectorAll('.single-page-section');
             const yearSpan = document.getElementById('currentYear');
+
+            // Στοιχεία Modal Υπηρεσιών
+            const serviceButtons = document.querySelectorAll('.service-card-btn');
+            const serviceModal = document.getElementById('serviceModal');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            const modalServiceTitle = document.getElementById('modalServiceTitle');
+            const modalServiceDesc = document.getElementById('modalServiceDesc');
 
             // Ενημέρωση έτους στο footer
             if (yearSpan) {
                 yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // Αναλυτικές ιατρικές πληροφορίες για καθεμία από τις 14 υπηρεσίες
+            const servicesData = [
+                {
+                    title: 'Απλή επίσκεψη',
+                    description: 'Πλήρης κλινική οφθαλμολογική εξέταση που περιλαμβάνει έλεγχο οπτικής οξύτητας, βιομικροσκόπηση προσθίου ημιμορίου, μέτρηση ενδοφθάλμιας πίεσης (τονομέτρηση) και βυθοσκόπηση. Στοχεύει στην έγκαιρη διάγνωση και πρόληψη παθήσεων των οφθαλμών.'
+                },
+                {
+                    title: 'Διαθλαστικός έλεγχος και χορήγηση γυαλιών',
+                    description: 'Ακριβής μέτρηση των διαθλαστικών ανωμαλιών (μυωπία, υπερμετρωπία, αστιγματισμός, πρεσβυωπία) με σύγχρονο ψηφιακό εξοπλισμό. Καθορίζεται η ιδανική συνταγή διορθωτικών γυαλιών ή φακών επαφής για ξεκούραστη και καθαρή όραση.'
+                },
+                {
+                    title: 'Παιδοφθαλμολογικός έλεγχος',
+                    description: 'Εξειδικευμένη εξέταση προσαρμοσμένη στην ηλικία του παιδιού για τον έλεγχο της οπτικής ανάπτυξης, της διόφθαλμης όρασης και του στραβισμού. Περιλαμβάνει σκιασκοπία μετά από κυκλοπληγία για τον ακριβή εντοπισμό λανθανουσών διαθλαστικών ανωμαλιών.'
+                },
+                {
+                    title: 'Πιστοποιητικά/Βεβαιώσεις',
+                    description: 'Διενέργεια των απαραίτητων οφθαλμολογικών δοκιμασιών και έκδοση επίσημων ιατρικών γνωματεύσεων για σχολική χρήση, αθλητικές δραστηριότητες, διορισμούς στο δημόσιο ή ιδιωτικό τομέα και ασφαλιστικούς φορείς.'
+                },
+                {
+                    title: 'Βεβαίωση για δίπλωμα οδήγησης',
+                    description: 'Έλεγχος οπτικής οξύτητας, οπτικών πεδίων και χρωματικής αντίληψης σύμφωνα με τις ισχύουσες προδιαγραφές του Υπουργείου Μεταφορών. Εκδίδεται το απαιτούμενο πιστοποιητικό υγείας για αρχική χορήγηση ή ανανέωση άδειας οδήγησης.'
+                },
+                {
+                    title: 'Ηλεκτρονική συνταγογράφηση',
+                    description: 'Ηλεκτρονική καταχώριση και έκδοση συνταγών για οφθαλμολογικά φάρμακα, κολλύρια, διαγνωστικές εξετάσεις καθώς και συνταγών οπτικών ειδών (γυαλιών οράσεως) μέσω του συστήματος ΗΔΙΚΑ.'
+                },
+                {
+                    title: 'Εξέταση διαβητικής αμφιβληστροειδοπάθειας - ωχροπάθεια',
+                    description: 'Λεπτομερής έλεγχος του βυθού του οφθαλμού και της ωχράς κηλίδας με βυθοσκόπηση υπό μυδρίαση και απεικονιστική αξιολόγηση. Επιτρέπει την πρώιμη ανίχνευση αλλοιώσεων από σακχαρώδη διαβήτη ή ηλικιακή εκφύλιση ωχράς κηλίδας.'
+                },
+                {
+                    title: 'Εξέταση γλαυκώματος',
+                    description: 'Ολοκληρωμένη διαγνωστική προσέγγιση που συνδυάζει τονομέτρηση ακριβείας, παχυμετρία κερατοειδούς, γωνιοσκοπία και μορφολογική εκτίμηση του οπτικού νεύρου για την πρόληψη και παρακολούθηση της γλαυκωματικής βλάβης.'
+                },
+                {
+                    title: 'Εξέταση οφθαλμικής επιφάνειας (Βλεφαρίτιδας - Ξηροφθαλμίας)',
+                    description: 'Αξιολόγηση της ποιότητας και ποσότητας της δακρυϊκής στιβάδας, έλεγχος των μεϊβομιανών αδένων και της υγείας των βλεφάρων. Διαμορφώνεται εξατομικευμένο θεραπευτικό πρωτόκολλο για την ανακούφιση από καύσο, ερυθρότητα και αίσθημα ξένου σώματος.'
+                },
+                {
+                    title: 'Laser μυωπίας, υπερμετρωπίας, αστιγματισμού',
+                    description: 'Πλήρης προεγχειρητικός έλεγχος καταλληλότητας με τοπογραφία και παχυμετρία κερατοειδούς, και εφαρμογή σύγχρονων μεθόδων διαθλαστικής χειρουργικής (PRK, Femto-LASIK) για μόνιμη απαλλαγή από γυαλιά και φακούς επαφής.'
+                },
+                {
+                    title: 'Laser/επέμβαση πρεσβυωπίας',
+                    description: 'Εξατομικευμένες λύσεις αντιμετώπισης της πρεσβυωπίας, είτε μέσω εξειδικευμένου διαθλαστικού laser κερατοειδούς είτε με ένθεση πολυεστιακών ενδοφακών, προσφέροντας λειτουργική όραση σε μακρινή, ενδιάμεση και κοντινή απόσταση.'
+                },
+                {
+                    title: 'Εγχείρηση καταρράκτη',
+                    description: 'Μικροχειρουργική αφαίρεση του θολωμένου φυσικού φακού με τη μέθοδο της φακοθρυψίας μέσω μικροτομής χωρίς ράμματα. Πραγματοποιείται ένθεση προηγμένων ενδοφακών (μονοεστιακών, τορικών ή πολυεστιακών) με ταχεία αποκατάσταση της όρασης.'
+                },
+                {
+                    title: 'Αναίμακτη Βλεφαροπλαστική- Αισθητική Οφθαλμολογία',
+                    description: 'Μη επεμβατική σύσφιξη και ανανέωση της περιοφθάλμιας περιοχής με τεχνολογία εξάχνωσης (plasma) χωρίς νυστέρι και ράμματα. Αντιμετωπίζει τη χαλάρωση των άνω και κάτω βλεφάρων καθώς και τις λεπτές ρυτίδες με φυσικό αποτέλεσμα.'
+                },
+                {
+                    title: 'Αναίμακτη αφαίρεση μορφωμάτων',
+                    description: 'Ανώδυνη και ακριβής αφαίρεση καλοήθων βλαβών των βλεφάρων και της περιοφθάλμιας χώρας, όπως ξανθελάσματα, θηλώματα, κύστεις και υπερκερατώσεις, χωρίς αιμορραγία και χωρίς δημιουργία μετεγχειρητικών ουλών.'
+                }
+            ];
+
+            // Συγχρονισμός κλειδώματος scroll
+            function updateBodyScrollLock() {
+                const isMenuOpen = mobileMenu.classList.contains('is-visible');
+                const isModalOpen = serviceModal.classList.contains('is-open');
+                document.body.style.overflow = (isMenuOpen || isModalOpen) ? 'hidden' : '';
             }
 
             // Άνοιγμα / Κλείσιμο Mobile Menu (3 γραμμές)
@@ -875,63 +917,92 @@
                 mobileMenu.classList.toggle('is-visible', shouldOpen);
                 burgerBtn.setAttribute('aria-expanded', shouldOpen);
                 mobileMenu.setAttribute('aria-hidden', !shouldOpen);
-
-                // Κλείδωμα scroll στο body όταν το μενού είναι ανοιχτό
-                document.body.style.overflow = shouldOpen ? 'hidden' : '';
+                updateBodyScrollLock();
             }
 
             burgerBtn.addEventListener('click', () => toggleMobileMenu());
 
-            // Εναλλαγή Σελίδων χωρίς reload (Instant & Smooth GPU Transition)
-            function switchPage(targetId) {
-                const targetSection = document.getElementById(targetId);
-                if (!targetSection) return;
-
-                // Απενεργοποίηση όλων των σελίδων
-                pageViews.forEach(view => {
-                    view.classList.remove('active-view');
-                });
-
-                // Ενημέρωση active κλάσης σε όλα τα links (Desktop & Mobile)
-                navLinks.forEach(link => {
-                    if (link.getAttribute('data-nav') === targetId) {
-                        link.classList.add('active');
-                    } else {
-                        link.classList.remove('active');
-                    }
-                });
-
-                // Ενεργοποίηση νέας σελίδας στο επόμενο animation frame για μηδενικό κόλλημα
-                requestAnimationFrame(() => {
-                    targetSection.classList.add('active-view');
-                    window.scrollTo({ top: 0, behavior: 'instant' });
-                });
-
-                // Κλείσιμο mobile menu αν είναι ανοιχτό
-                toggleMobileMenu(true);
-
-                // Ενημέρωση URL hash διακριτικά
-                try {
-                    history.replaceState(null, '', `#${targetId}`);
-                } catch (err) {
-                    // Ασφαλής παράβλεψη σε περιβάλλοντα sandbox/iframe
-                }
-            }
-
-            // Event listeners για όλα τα links πλοήγησης
-            navLinks.forEach(link => {
+            // Ομαλή κύλιση στις ενότητες (Single Page Scroll)
+            scrollLinks.forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
-                    const targetId = link.getAttribute('data-nav');
-                    switchPage(targetId);
+                    const targetId = link.getAttribute('data-scroll');
+                    const targetEl = document.getElementById(targetId);
+
+                    toggleMobileMenu(true);
+
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 });
             });
 
-            // Έλεγχος αν υπάρχει hash στο URL κατά το φόρτωμα
-            const initialHash = window.location.hash.replace('#', '');
-            if (initialHash && document.getElementById(initialHash)) {
-                switchPage(initialHash);
+            // Ενημέρωση ενεργής ενότητας κατά το scroll (Scrollspy)
+            function updateActiveNavOnScroll() {
+                const scrollPosition = window.scrollY + 180;
+
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    const id = section.getAttribute('id');
+
+                    if (scrollPosition >= top && scrollPosition < top + height) {
+                        scrollLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('data-scroll') === id);
+                        });
+                    }
+                });
             }
+
+            window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
+
+            // Άνοιγμα Centered Zoom Modal για Υπηρεσίες
+            function openServiceModal(index) {
+                const data = servicesData[index];
+                if (!data) return;
+
+                modalServiceTitle.textContent = data.title;
+                modalServiceDesc.textContent = data.description;
+
+                serviceModal.classList.add('is-open');
+                serviceModal.setAttribute('aria-hidden', 'false');
+                updateBodyScrollLock();
+            }
+
+            // Κλείσιμο Modal
+            function closeServiceModal() {
+                serviceModal.classList.remove('is-open');
+                serviceModal.setAttribute('aria-hidden', 'true');
+                updateBodyScrollLock();
+            }
+
+            serviceButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-service-index'), 10);
+                    openServiceModal(idx);
+                });
+            });
+
+            modalCloseBtn.addEventListener('click', closeServiceModal);
+
+            // Κλείσιμο με κλικ έξω από την κάρτα (στο φόντο)
+            serviceModal.addEventListener('click', (e) => {
+                if (e.target === serviceModal) {
+                    closeServiceModal();
+                }
+            });
+
+            // Κλείσιμο με πλήκτρο Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (serviceModal.classList.contains('is-open')) {
+                        closeServiceModal();
+                    }
+                    if (mobileMenu.classList.contains('is-visible')) {
+                        toggleMobileMenu(true);
+                    }
+                }
+            });
         });
     </script>
 </body>
