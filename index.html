@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ — Χειρουργός Οφθαλμίατρος</title>
 
-  <!-- Favicon (θα αντικατασταθεί δυναμικά με SVG μάτι) -->
   <link id="favicon" rel="icon" type="image/svg+xml" href="" />
 
-  <!-- Δυναμικό favicon: το ίδιο μάτι -->
   <script>
     (function () {
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
@@ -67,7 +65,8 @@
     }
 
     body.menu-open,
-    body.is-loading { overflow: hidden; }
+    body.is-loading,
+    body.modal-open { overflow: hidden; }
 
     a { color: inherit; text-decoration: none; }
 
@@ -264,7 +263,6 @@
       color: #fff;
     }
 
-    /* Burger */
     .burger-btn {
       display: none;
       width: 40px;
@@ -301,7 +299,6 @@
     .burger-btn.is-active .burger-lines span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
     .burger-btn.is-active .burger-lines span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
 
-    /* Mobile menu */
     .mobile-menu {
       position: fixed;
       inset: 0;
@@ -398,12 +395,20 @@
       transition: border-color 0.35s ease, transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
       cursor: pointer;
       min-height: 88px;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
     }
 
     .service-card:hover {
       border-color: var(--navy);
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(11, 61, 107, 0.08);
+    }
+
+    .service-card:focus-visible {
+      outline: 2px solid var(--sea);
+      outline-offset: 2px;
     }
 
     .service-card-title {
@@ -428,7 +433,7 @@
 
     .service-card:hover .service-plus { transform: rotate(90deg); }
 
-    /* ===== SVG EYE CARD (ΜΟΝΟ ΜΑΤΙ, ΧΩΡΙΣ BACKGROUND / ΓΡΑΜΜΗ) ===== */
+    /* ===== SVG EYE CARD (ΜΟΝΟ ΜΑΤΙ) ===== */
     .eye-card {
       display: flex;
       align-items: center;
@@ -446,6 +451,108 @@
       height: auto;
       display: block;
       background: transparent;
+    }
+
+    /* ================= SERVICE MODAL (ZOOM CENTER) ================= */
+    .service-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 48px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s var(--ease-out-expo), visibility 0.35s;
+    }
+
+    .service-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .service-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(10, 20, 35, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      cursor: pointer;
+    }
+
+    .service-modal-panel {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border: 1px solid var(--navy);
+      border-top: 3px solid var(--navy);
+      padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px) clamp(28px, 4vw, 40px);
+      box-shadow: 0 24px 80px rgba(11, 61, 107, 0.25);
+      transform: scale(0.92) translateY(10px);
+      opacity: 0;
+      transition: transform 0.45s var(--ease-out-expo), opacity 0.35s ease;
+    }
+
+    .service-modal.is-open .service-modal-panel {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .service-modal-kicker {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .service-modal-title {
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-modal-body {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--fg);
+    }
+
+    .service-modal-body p + p { margin-top: 14px; }
+
+    .service-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-out-expo);
+      font-family: inherit;
+    }
+
+    .service-modal-close:hover {
+      background-color: var(--navy);
+      color: #fff;
+      transform: rotate(90deg);
     }
 
     /* ================= BIOGRAPHY ================= */
@@ -592,7 +699,6 @@
           <stop offset="100%" stop-color="#0b3d6b"/>
         </radialGradient>
       </defs>
-
       <g class="eye-lid">
         <path d="M 25 70 Q 120 10 215 70 Q 120 130 25 70 Z"
               fill="#ffffff" stroke="#0b3d6b" stroke-width="3" stroke-linejoin="round"/>
@@ -681,10 +787,8 @@
       </div>
 
       <div class="bio-grid">
-        <!-- ΑΡΙΣΤΕΡΑ: χώρος για κείμενο -->
         <div class="bio-text-space reveal">
           <p>
-            <!-- ΒΑΛΕ ΕΔΩ ΤΟ ΚΕΙΜΕΝΟ ΤΟΥ ΒΙΟΓΡΑΦΙΚΟΥ -->
             Εδώ μπορείτε να προσθέσετε το βιογραφικό σας. Ο χώρος είναι έτοιμος για κείμενο,
             με πλήρη στοίχιση και άνετο line-height.
           </p>
@@ -694,7 +798,6 @@
           </p>
         </div>
 
-        <!-- ΔΕΞΙΑ: φωτογραφία γιατρού -->
         <div class="bio-photo-wrap reveal">
           <img src="elefd.jpg" alt="Δεσποίνα Ελευθεριάδου — Χειρουργός Οφθαλμίατρος"
                onerror="this.style.display='none'; this.parentElement.style.display='flex'; this.parentElement.style.alignItems='center'; this.parentElement.style.justifyContent='center'; this.parentElement.innerHTML='<span style=\'color:#6b7280;font-size:13px;letter-spacing:0.1em;\'>elefd.jpg</span>';" />
@@ -711,77 +814,105 @@
 
       <div class="services-grid reveal">
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Απλή επίσκεψη"
+          data-details="Ολοκληρωμένος κλινικός οφθαλμολογικός έλεγχος που περιλαμβάνει μέτρηση οπτικής οξύτητας, έλεγχο στη σχισμοειδή λυχνία του προσθίου ημιμορίου, τονομέτρηση για μέτρηση της ενδοφθάλμιας πίεσης και βυθοσκόπηση.">
           <span class="service-card-title">Απλή επίσκεψη</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Διαθλαστικός έλεγχος και χορήγηση γυαλιών"
+          data-details="Ακριβής προσδιορισμός διαθλαστικών ανωμαλιών (μυωπία, υπερμετρωπία, αστιγματισμός, πρεσβυωπία) με ψηφιακή διαθλασιμετρία και υποκειμενική δοκιμασία, για τη χορήγηση της κατάλληλης συνταγής γυαλιών ή φακών επαφής.">
           <span class="service-card-title">Διαθλαστικός έλεγχος και χορήγηση γυαλιών</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Παιδοφθαλμολογικός έλεγχος"
+          data-details="Εξειδικευμένη προληπτική και διαγνωστική εξέταση για βρέφη, παιδιά και εφήβους. Περιλαμβάνει έλεγχο οπτικής οξύτητας, στραβισμού, αμβλυωπίας (τεμπέλικο μάτι), αντίληψης χρωμάτων και κυκλοπληγική διάθλαση.">
           <span class="service-card-title">Παιδοφθαλμολογικός έλεγχος</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Πιστοποιητικά/Βεβαιώσεις"
+          data-details="Κλινική οφθαλμολογική εξέταση και έκδοση επίσημων ιατρικών γνωματεύσεων και πιστοποιητικών υγείας για σχολική χρήση, αθλητικές δραστηριότητες, διορισμούς και λοιπές επαγγελματικές ανάγκες.">
           <span class="service-card-title">Πιστοποιητικά/Βεβαιώσεις</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Βεβαίωση για δίπλωμα οδήγησης"
+          data-details="Πλήρης έλεγχος της οπτικής οξύτητας, της διόφθαλμης όρασης, του οπτικού πεδίου και της χρωματικής αντίληψης, σύμφωνα με τις ισχύουσες προδιαγραφές για έκδοση ή ανανέωση άδειας οδήγησης.">
           <span class="service-card-title">Βεβαίωση για δίπλωμα οδήγησης</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Ηλεκτρονική συνταγογράφηση"
+          data-details="Άμεση έκδοση ηλεκτρονικών συνταγών φαρμακευτικής αγωγής, κολλυρίων, διαγνωστικών εξετάσεων και οπτικών βοηθημάτων μέσω του συστήματος ΗΔΙΚΑ (ΕΟΠΥΥ), κατόπιν ιατρικής αξιολόγησης.">
           <span class="service-card-title">Ηλεκτρονική συνταγογράφηση</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Εξέταση διαβητικής αμφιβληστροειδοπάθειας - ωχροπάθεια"
+          data-details="Λεπτομερής έλεγχος του βυθού του οφθαλμού και της ωχράς κηλίδας με βυθοσκόπηση και απεικονιστική αξιολόγηση (OCT), για την έγκαιρη διάγνωση και παρακολούθηση αλλοιώσεων που σχετίζονται με τον σακχαρώδη διαβήτη ή την ηλικία.">
           <span class="service-card-title">Εξέταση διαβητικής αμφιβληστροειδοπάθειας - ωχροπάθεια</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Εξέταση γλαυκώματος"
+          data-details="Εξειδικευμένη μελέτη γλαυκώματος με ακριβή τονομέτρηση, παχυμετρία κερατοειδούς, γωνιοσκοπία, εξέταση οπτικών πεδίων και ανάλυση οπτικού νεύρου (OCT) για πρόληψη και ρύθμιση της πάθησης.">
           <span class="service-card-title">Εξέταση γλαυκώματος</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Εξέταση οφθαλμικής επιφάνειας (Βλεφαρίτιδας - Ξηροφθαλμίας)"
+          data-details="Στοχευμένη αξιολόγηση της ποιότητας και ποσότητας της δακρυϊκής στιβάδας, των αδένων του Meibomius και των βλεφάρων, με εξατομικευμένο πλάνο αντιμετώπισης της ξηροφθαλμίας και της χρόνιας βλεφαρίτιδας.">
           <span class="service-card-title">Εξέταση οφθαλμικής επιφάνειας (Βλεφαρίτιδας - Ξηροφθαλμίας)</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Laser μυωπίας, υπερμετρωπίας, αστιγματισμού"
+          data-details="Προεγχειρητικός διαθλαστικός έλεγχος (τοπογραφία και παχυμετρία κερατοειδούς) και σύγχρονη διαθλαστική χειρουργική με Laser (PRK, Femto-LASIK, SMILE) για μόνιμη απαλλαγή από γυαλιά και φακούς επαφής.">
           <span class="service-card-title">Laser μυωπίας, υπερμετρωπίας, αστιγματισμού</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Laser/επέμβαση πρεσβυωπίας"
+          data-details="Εξατομικευμένη χειρουργική διόρθωση της πρεσβυωπίας με εξειδικευμένες τεχνικές Laser ή ένθεση πολυεστιακών/EDOF ενδοφακών, προσφέροντας καθαρή όραση σε μακρινή, ενδιάμεση και κοντινή απόσταση.">
           <span class="service-card-title">Laser/επέμβαση πρεσβυωπίας</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Εγχείρηση καταρράκτη"
+          data-details="Μικροχειρουργική αφαίρεση του θολωμένου κρυσταλλοειδούς φακού με την πλέον σύγχρονη μέθοδο φακοθρυψίας μικρής τομής, χωρίς ράμματα, και τοποθέτηση υψηλής τεχνολογίας ενδοφακών για άμεση αποκατάσταση της όρασης.">
           <span class="service-card-title">Εγχείρηση καταρράκτη</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Αναίμακτη Βλεφαροπλαστική - Αισθητική Οφθαλμολογία"
+          data-details="Μη επεμβατική σύσφιξη και ανάπλαση της περιοφθαλμικής περιοχής με σύγχρονη τεχνολογία εξάχνωσης (Plasma), αντιμετωπίζοντας τη χαλάρωση των βλεφάρων και τις λεπτές ρυτίδες χωρίς νυστέρι, τομές ή ράμματα.">
           <span class="service-card-title">Αναίμακτη Βλεφαροπλαστική-Αισθητική Οφθαλμολογία</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <div class="service-card">
+        <button class="service-card" type="button"
+          data-title="Αναίμακτη αφαίρεση μορφωμάτων"
+          data-details="Ασφαλής, ακριβής και ανώδυνη αφαίρεση καλοήθων μορφωμάτων των βλεφάρων και της περιοφθαλμικής περιοχής (όπως ξανθελάσματα, θηλώματα, κύστεις) με άριστο αισθητικό αποτέλεσμα και ταχεία επούλωση.">
           <span class="service-card-title">Αναίμακτη αφαίρεση μορφωμάτων</span>
           <span class="service-plus">+</span>
-        </div>
+        </button>
 
-        <!-- ===== ΤΕΛΕΥΤΑΙΑ ΚΕΝΗ ΘΕΣΗ: ΜΟΝΟ ΤΟ ΜΑΤΙ (ΧΩΡΙΣ BACKGROUND / ΓΡΑΜΜΗ) ===== -->
+        <!-- ===== ΤΕΛΕΥΤΑΙΑ ΚΕΝΗ ΘΕΣΗ: ΜΟΝΟ ΤΟ ΜΑΤΙ ===== -->
         <div class="eye-card" aria-label="Οφθαλμολογική φροντίδα">
           <svg class="eye-svg" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Μάτι που ανοιγοκλείνει">
             <defs>
@@ -791,22 +922,16 @@
                 <stop offset="100%" stop-color="#0b3d6b"/>
               </radialGradient>
             </defs>
-
             <g class="eye-lid">
               <path d="M 25 70 Q 120 10 215 70 Q 120 130 25 70 Z"
                     fill="#ffffff" stroke="#0b3d6b" stroke-width="3" stroke-linejoin="round"/>
-
               <circle class="eye-iris" cx="120" cy="70" r="30" fill="url(#irisGrad)"/>
               <circle cx="120" cy="70" r="22" fill="none" stroke="#7fc4ea" stroke-width="1.2" opacity="0.7"/>
               <circle class="eye-pupil" cx="120" cy="70" r="12" fill="#04182b"/>
               <circle class="eye-glint" cx="110" cy="60" r="4.5" fill="#ffffff" opacity="0.9"/>
               <circle cx="131" cy="80" r="2" fill="#ffffff" opacity="0.5"/>
-
-              <path d="M 25 70 Q 120 10 215 70"
-                    fill="none" stroke="#0b3d6b" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M 25 70 Q 120 130 215 70"
-                    fill="none" stroke="#0b3d6b" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-
+              <path d="M 25 70 Q 120 10 215 70" fill="none" stroke="#0b3d6b" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 25 70 Q 120 130 215 70" fill="none" stroke="#0b3d6b" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
               <g stroke="#0b3d6b" stroke-width="2" stroke-linecap="round" opacity="0.75">
                 <line x1="60" y1="43" x2="54" y2="33"/>
                 <line x1="85" y1="31" x2="81" y2="20"/>
@@ -864,8 +989,18 @@
 
   </main>
 
+  <!-- ================= SERVICE MODAL (ZOOM CENTER) ================= -->
+  <div class="service-modal" id="serviceModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="service-modal-backdrop" data-close="true"></div>
+    <div class="service-modal-panel" role="document">
+      <button class="service-modal-close" type="button" data-close="true" aria-label="Κλείσιμο">×</button>
+      <div class="service-modal-kicker">Υπηρεσία</div>
+      <h3 class="service-modal-title" id="serviceModalTitle"></h3>
+      <div class="service-modal-body" id="serviceModalBody"></div>
+    </div>
+  </div>
+
   <script>
-    // Loading screen 3.5s
     window.addEventListener('load', function () {
       var loader = document.getElementById('loader');
       setTimeout(function () {
@@ -907,7 +1042,53 @@
         }
       });
 
-      // Reveal on scroll
+      /* ===== SERVICE MODAL ===== */
+      var modal = document.getElementById('serviceModal');
+      var modalTitle = document.getElementById('serviceModalTitle');
+      var modalBody = document.getElementById('serviceModalBody');
+      var modalClose = modal.querySelector('.service-modal-close');
+      var lastFocused = null;
+
+      function openModal(title, details) {
+        lastFocused = document.activeElement;
+        modalTitle.textContent = title;
+        modalBody.innerHTML = '<p>' + details + '</p>';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        setTimeout(function () { modalClose.focus(); }, 60);
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      document.querySelectorAll('.service-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var title = card.getAttribute('data-title') || '';
+          var details = card.getAttribute('data-details') || '';
+          openModal(title, details);
+        });
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target.getAttribute('data-close') === 'true') {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      /* ===== Reveal on scroll ===== */
       var revealObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -921,7 +1102,7 @@
         revealObserver.observe(el);
       });
 
-      // Active nav link scroll spy
+      /* ===== Active nav link scroll spy ===== */
       var sectionObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
