@@ -5,6 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ — Χειρουργός Οφθαλμίατρος</title>
 
+  <!-- Favicon (θα αντικατασταθεί δυναμικά με SVG μάτι) -->
+  <link id="favicon" rel="icon" type="image/svg+xml" href="" />
+
+  <!-- Δυναμικό favicon: το ίδιο μάτι -->
+  <script>
+    (function () {
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+        '<defs>' +
+          '<radialGradient id="ig" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="0%" stop-color="#7fc4ea"/>' +
+            '<stop offset="45%" stop-color="#1e7fc2"/>' +
+            '<stop offset="100%" stop-color="#0b3d6b"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<path d="M4 32 Q32 6 60 32 Q32 58 4 32 Z" fill="#ffffff" stroke="#0b3d6b" stroke-width="3" stroke-linejoin="round"/>' +
+        '<circle cx="32" cy="32" r="11" fill="url(#ig)"/>' +
+        '<circle cx="32" cy="32" r="4.5" fill="#04182b"/>' +
+        '<circle cx="28.5" cy="28.5" r="1.8" fill="#ffffff" opacity="0.9"/>' +
+      '</svg>';
+      var link = document.getElementById('favicon');
+      if (link) {
+        link.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -40,9 +66,102 @@
       line-height: 1.6;
     }
 
-    body.menu-open { overflow: hidden; }
+    body.menu-open,
+    body.is-loading { overflow: hidden; }
 
     a { color: inherit; text-decoration: none; }
+
+    /* ================= LOADING SCREEN ================= */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s;
+      will-change: opacity;
+    }
+
+    .loader-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-name {
+      font-size: clamp(18px, 2.4vw, 24px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--navy);
+      text-align: center;
+      padding: 0 24px;
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: loaderFadeIn 0.9s var(--ease-out-expo) 0.15s forwards;
+    }
+
+    .loader-name-sub {
+      display: block;
+      font-size: clamp(10px, 1.2vw, 12px);
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .loader-eye {
+      width: clamp(160px, 26vw, 240px);
+      height: auto;
+      display: block;
+      opacity: 0;
+      transform: scale(0.94);
+      animation: loaderFadeIn 0.9s var(--ease-out-expo) 0.35s forwards;
+      will-change: opacity, transform;
+    }
+
+    @keyframes loaderFadeIn {
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Shared eye blink animations */
+    .eye-lid {
+      transform-origin: center center;
+      animation: eyeBlink 4.2s infinite;
+    }
+    @keyframes eyeBlink {
+      0%, 44%, 52%, 100% { transform: scaleY(1); }
+      48% { transform: scaleY(0.05); }
+    }
+    .eye-iris {
+      transform-origin: center center;
+      animation: irisPulse 4.2s ease-in-out infinite;
+    }
+    @keyframes irisPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .eye-pupil {
+      animation: pupilMove 4.2s ease-in-out infinite;
+    }
+    @keyframes pupilMove {
+      0%, 40%, 100% { transform: translateX(0); }
+      20% { transform: translateX(2.5px); }
+      60% { transform: translateX(-2.5px); }
+    }
+    .eye-glint {
+      animation: glint 4.2s ease-in-out infinite;
+    }
+    @keyframes glint {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.35; }
+    }
 
     /* ================= HEADER ================= */
     .site-header {
@@ -309,68 +428,24 @@
 
     .service-card:hover .service-plus { transform: rotate(90deg); }
 
-    /* ===== SVG EYE ANIMATION CARD ===== */
+    /* ===== SVG EYE CARD (ΜΟΝΟ ΜΑΤΙ, ΧΩΡΙΣ BACKGROUND / ΓΡΑΜΜΗ) ===== */
     .eye-card {
-      border: 1px solid var(--border);
-      border-left: 2px solid var(--navy);
-      background: linear-gradient(135deg, #f7fbfe 0%, #eaf4fb 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 88px;
-      padding: 10px;
+      padding: 0;
+      background: transparent;
+      border: none;
       overflow: hidden;
-      position: relative;
     }
 
     .eye-svg {
       width: 100%;
-      max-width: 170px;
+      max-width: 190px;
       height: auto;
       display: block;
-    }
-
-    /* Blink animation via scaleY on eyelid group */
-    .eye-lid {
-      transform-origin: center center;
-      animation: eyeBlink 4.2s infinite;
-    }
-
-    @keyframes eyeBlink {
-      0%, 44%, 52%, 100% { transform: scaleY(1); }
-      48% { transform: scaleY(0.05); }
-    }
-
-    /* Iris subtle pulse */
-    .eye-iris {
-      transform-origin: center center;
-      animation: irisPulse 4.2s ease-in-out infinite;
-    }
-
-    @keyframes irisPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-
-    /* Pupil subtle movement */
-    .eye-pupil {
-      animation: pupilMove 4.2s ease-in-out infinite;
-    }
-
-    @keyframes pupilMove {
-      0%, 40%, 100% { transform: translateX(0); }
-      20% { transform: translateX(2.5px); }
-      60% { transform: translateX(-2.5px); }
-    }
-
-    /* Glint */
-    .eye-glint {
-      animation: glint 4.2s ease-in-out infinite;
-    }
-
-    @keyframes glint {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 0.35; }
+      background: transparent;
     }
 
     /* ================= BIOGRAPHY ================= */
@@ -381,22 +456,12 @@
       align-items: start;
     }
 
-    /* ΑΡΙΣΤΕΡΑ: χώρος για κείμενο */
     .bio-text-space {
       min-height: 380px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       gap: 18px;
-    }
-
-    .bio-placeholder-note {
-      font-size: 14px;
-      color: var(--muted);
-      font-style: italic;
-      padding: 16px 18px;
-      border: 1px dashed var(--border);
-      border-radius: 2px;
     }
 
     .bio-text-space p {
@@ -407,7 +472,6 @@
       hyphens: auto;
     }
 
-    /* ΔΕΞΙΑ: φωτογραφία γιατρού */
     .bio-photo-wrap {
       width: 100%;
       border: 1px solid var(--border);
@@ -511,7 +575,44 @@
     }
   </style>
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- ================= LOADING SCREEN (3.5s) ================= -->
+  <div class="loader-overlay" id="loader" aria-hidden="true">
+    <div class="loader-name">
+      ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ
+      <span class="loader-name-sub">Χειρουργός Οφθαλμίατρος</span>
+    </div>
+
+    <svg class="loader-eye eye-svg" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Μάτι">
+      <defs>
+        <radialGradient id="irisGradLoader" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#7fc4ea"/>
+          <stop offset="45%" stop-color="#1e7fc2"/>
+          <stop offset="100%" stop-color="#0b3d6b"/>
+        </radialGradient>
+      </defs>
+
+      <g class="eye-lid">
+        <path d="M 25 70 Q 120 10 215 70 Q 120 130 25 70 Z"
+              fill="#ffffff" stroke="#0b3d6b" stroke-width="3" stroke-linejoin="round"/>
+        <circle class="eye-iris" cx="120" cy="70" r="30" fill="url(#irisGradLoader)"/>
+        <circle cx="120" cy="70" r="22" fill="none" stroke="#7fc4ea" stroke-width="1.2" opacity="0.7"/>
+        <circle class="eye-pupil" cx="120" cy="70" r="12" fill="#04182b"/>
+        <circle class="eye-glint" cx="110" cy="60" r="4.5" fill="#ffffff" opacity="0.9"/>
+        <circle cx="131" cy="80" r="2" fill="#ffffff" opacity="0.5"/>
+        <path d="M 25 70 Q 120 10 215 70" fill="none" stroke="#0b3d6b" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 25 70 Q 120 130 215 70" fill="none" stroke="#0b3d6b" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+        <g stroke="#0b3d6b" stroke-width="2" stroke-linecap="round" opacity="0.75">
+          <line x1="60" y1="43" x2="54" y2="33"/>
+          <line x1="85" y1="31" x2="81" y2="20"/>
+          <line x1="120" y1="26" x2="120" y2="14"/>
+          <line x1="155" y1="31" x2="159" y2="20"/>
+          <line x1="180" y1="43" x2="186" y2="33"/>
+        </g>
+      </g>
+    </svg>
+  </div>
 
   <!-- ================= STICKY HEADER ================= -->
   <header class="site-header">
@@ -580,7 +681,7 @@
       </div>
 
       <div class="bio-grid">
-        <!-- ΑΡΙΣΤΕΡΑ: χώρος για κείμενο (συμπλήρωσέ το ελεύθερα) -->
+        <!-- ΑΡΙΣΤΕΡΑ: χώρος για κείμενο -->
         <div class="bio-text-space reveal">
           <p>
             <!-- ΒΑΛΕ ΕΔΩ ΤΟ ΚΕΙΜΕΝΟ ΤΟΥ ΒΙΟΓΡΑΦΙΚΟΥ -->
@@ -680,7 +781,7 @@
           <span class="service-plus">+</span>
         </div>
 
-        <!-- ===== ΤΕΛΕΥΤΑΙΑ ΚΕΝΗ ΘΕΣΗ: ΣΥΜΜΕΤΡΙΚΟ SVG ANIMATION ΜΑΤΙΟΥ ===== -->
+        <!-- ===== ΤΕΛΕΥΤΑΙΑ ΚΕΝΗ ΘΕΣΗ: ΜΟΝΟ ΤΟ ΜΑΤΙ (ΧΩΡΙΣ BACKGROUND / ΓΡΑΜΜΗ) ===== -->
         <div class="eye-card" aria-label="Οφθαλμολογική φροντίδα">
           <svg class="eye-svg" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Μάτι που ανοιγοκλείνει">
             <defs>
@@ -689,47 +790,23 @@
                 <stop offset="45%" stop-color="#1e7fc2"/>
                 <stop offset="100%" stop-color="#0b3d6b"/>
               </radialGradient>
-              <linearGradient id="lidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#eaf4fb"/>
-                <stop offset="100%" stop-color="#cfe6f7"/>
-              </linearGradient>
-              <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#7fc4ea" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#7fc4ea" stop-opacity="0"/>
-              </radialGradient>
             </defs>
 
-            <!-- Απαλό φωτοστέφανο -->
-            <ellipse cx="120" cy="70" rx="110" ry="60" fill="url(#glowGrad)"/>
-
-            <!-- Ομάδα ματιού με blink -->
             <g class="eye-lid">
-              <!-- Λευκό του ματιού (σχήμα αμυγδάλου) -->
               <path d="M 25 70 Q 120 10 215 70 Q 120 130 25 70 Z"
                     fill="#ffffff" stroke="#0b3d6b" stroke-width="3" stroke-linejoin="round"/>
 
-              <!-- Ίρις -->
               <circle class="eye-iris" cx="120" cy="70" r="30" fill="url(#irisGrad)"/>
-
-              <!-- Εσωτερικός δακτύλιος ίριδας -->
               <circle cx="120" cy="70" r="22" fill="none" stroke="#7fc4ea" stroke-width="1.2" opacity="0.7"/>
-
-              <!-- Κόρη -->
               <circle class="eye-pupil" cx="120" cy="70" r="12" fill="#04182b"/>
-
-              <!-- Λάμψη -->
               <circle class="eye-glint" cx="110" cy="60" r="4.5" fill="#ffffff" opacity="0.9"/>
               <circle cx="131" cy="80" r="2" fill="#ffffff" opacity="0.5"/>
 
-              <!-- Άνω βλέφαρο -->
               <path d="M 25 70 Q 120 10 215 70"
                     fill="none" stroke="#0b3d6b" stroke-width="3.5" stroke-linecap="round"/>
-
-              <!-- Κάτω βλέφαρο -->
               <path d="M 25 70 Q 120 130 215 70"
                     fill="none" stroke="#0b3d6b" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
 
-              <!-- Βλεφαρίδες (πάνω) -->
               <g stroke="#0b3d6b" stroke-width="2" stroke-linecap="round" opacity="0.75">
                 <line x1="60" y1="43" x2="54" y2="33"/>
                 <line x1="85" y1="31" x2="81" y2="20"/>
@@ -788,6 +865,15 @@
   </main>
 
   <script>
+    // Loading screen 3.5s
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      setTimeout(function () {
+        if (loader) loader.classList.add('is-hidden');
+        document.body.classList.remove('is-loading');
+      }, 3500);
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
       var burgerBtn = document.getElementById('burgerBtn');
       var mobileMenu = document.getElementById('mobileMenu');
