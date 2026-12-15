@@ -376,6 +376,61 @@
       color: var(--navy);
     }
 
+    /* ================= HERO / ABOVE IATREIO ================= */
+    .hero-ambient {
+      position: relative;
+      width: 100%;
+      height: clamp(280px, 42vw, 560px);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background-color: #0a0a0a;
+      contain: layout paint;
+    }
+
+    .hero-ambient-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translateZ(0) scale(1);
+      transform-origin: center center;
+      will-change: transform;
+      animation: ambientZoom 24s ease-in-out infinite alternate;
+      /* GPU layer */
+      filter: translateZ(0);
+    }
+
+    @keyframes ambientZoom {
+      0% {
+        transform: translateZ(0) scale(1);
+      }
+      100% {
+        transform: translateZ(0) scale(1.075);
+      }
+    }
+
+    .hero-ambient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11, 61, 107, 0.08) 0%,
+        rgba(11, 61, 107, 0.0) 35%,
+        rgba(11, 61, 107, 0.18) 100%
+      );
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ambient-img { animation: none; }
+    }
+
     /* ================= SERVICES GRID ================= */
     .services-grid {
       display: grid;
@@ -560,7 +615,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: clamp(32px, 5vw, 64px);
-      align-items: center; /* κάθετη ευθυγράμμιση κέντρο */
+      align-items: center;
     }
 
     .bio-text-space {
@@ -846,6 +901,18 @@
 
   <!-- ================= MAIN ================= -->
   <main>
+
+    <!-- HERO AMBIENT ΠΑΝΩ ΑΠΟ ΤΟ ΙΑΤΡΕΙΟ -->
+    <section class="hero-ambient" aria-label="Εισαγωγική εικόνα ιατρείου">
+      <img
+        src="elefdii.jpg"
+        alt="Ιατρείο Δέσποινας Ελευθεριάδου — Χειρουργός Οφθαλμίατρος"
+        class="hero-ambient-img"
+        decoding="async"
+        fetchpriority="high"
+        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #0b3d6b 0%, #1e7fc2 100%)';"
+      />
+    </section>
 
     <!-- 1. ΙΑΤΡΕΙΟ -->
     <section id="iatreio" class="page-section">
