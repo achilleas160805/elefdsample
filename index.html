@@ -10,18 +10,10 @@
   <script>
     (function () {
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-        '<defs>' +
-          '<radialGradient id="ig" cx="50%" cy="50%" r="55%">' +
-            '<stop offset="0%" stop-color="#7fc4ea"/>' +
-            '<stop offset="55%" stop-color="#1e7fc2"/>' +
-            '<stop offset="100%" stop-color="#0b3d6b"/>' +
-          '</radialGradient>' +
-        '</defs>' +
-        '<path d="M4 32 Q32 10 60 32 Q32 54 4 32 Z" fill="none" stroke="#0b1f3a" stroke-width="2.6" stroke-linejoin="round"/>' +
-        '<circle cx="32" cy="32" r="10" fill="url(#ig)"/>' +
-        '<circle cx="32" cy="32" r="10" fill="none" stroke="#0b1f3a" stroke-width="1.4"/>' +
-        '<circle cx="32" cy="32" r="4" fill="#04121f"/>' +
-        '<circle cx="28.5" cy="28.5" r="1.4" fill="#ffffff"/>' +
+        '<path d="M4 32 Q32 10 60 32 Q32 54 4 32 Z" fill="none" stroke="#0b1f3a" stroke-width="2.8" stroke-linejoin="round"/>' +
+        '<circle cx="32" cy="32" r="10" fill="#0b1f3a"/>' +
+        '<circle cx="32" cy="32" r="4" fill="#ffffff"/>' +
+        '<circle cx="29" cy="29" r="1.2" fill="#0b1f3a"/>' +
       '</svg>';
       var link = document.getElementById('favicon');
       if (link) {
@@ -145,14 +137,14 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= MINIMAL LUXURY EYE ================= */
+    /* ================= MINIMAL MONOCHROME EYE ================= */
     .eye-lid {
       transform-origin: 50% 50%;
-      animation: eyeBlink 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+      animation: eyeBlink 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
     @keyframes eyeBlink {
-      0%, 44%, 56%, 100% { transform: scaleY(1); }
-      50% { transform: scaleY(0.06); }
+      0%, 40%, 60%, 100% { transform: scaleY(1); }
+      48%, 52% { transform: scaleY(0.04); }
     }
 
     /* ================= HEADER ================= */
@@ -251,34 +243,37 @@
       justify-self: end;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
     }
 
+    /* Τηλέφωνο ΧΩΡΙΣ πλαίσιο */
     .header-phone {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      padding: 11px 22px;
-      border: 1px solid var(--navy-deep);
+      letter-spacing: 0.08em;
       color: var(--navy-deep);
       position: relative;
-      overflow: hidden;
-      transition: color 0.4s var(--ease-out-expo);
+      padding: 6px 0;
+      transition: color 0.3s ease;
     }
 
-    .header-phone::before {
+    .header-phone::after {
       content: "";
       position: absolute;
-      inset: 0;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
       background-color: var(--navy-deep);
-      transform: translateX(-101%);
-      transition: transform 0.5s var(--ease-out-expo);
-      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.55s var(--ease-out-expo);
     }
 
-    .header-phone:hover { color: #fff; }
-    .header-phone:hover::before { transform: translateX(0); }
-    .header-phone { z-index: 0; }
+    .header-phone:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
 
     .burger-btn {
       display: none;
@@ -545,7 +540,7 @@
       color: var(--navy-deep);
     }
 
-    /* ===== MINIMAL EYE CARD ===== */
+    /* ===== MINIMAL MONOCHROME EYE CARD ===== */
     .eye-card {
       display: flex;
       align-items: center;
@@ -908,7 +903,7 @@
       transform: translateY(0);
     }
 
-    /* Staggered grid items: children reveal sequentially */
+    /* Staggered grid items */
     .stagger .service-card,
     .stagger .eye-card {
       opacity: 0;
@@ -951,7 +946,6 @@
     .stagger.is-visible .service-card:nth-child(14),
     .stagger.is-visible .eye-card:nth-child(14) { transition-delay: 0.54s; }
 
-    /* Override: μηδέν transform σε hover όταν είναι ήδη visible */
     .stagger.is-visible .service-card:hover {
       transform: translateY(-3px);
     }
@@ -1003,21 +997,14 @@
       <span class="loader-name-sub">Χειρουργός Οφθαλμίατρος</span>
     </div>
 
+    <!-- Minimal Monochrome Navy Eye -->
     <svg class="loader-eye eye-svg" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Μάτι">
-      <defs>
-        <radialGradient id="irisGradLoader" cx="50%" cy="50%" r="55%">
-          <stop offset="0%" stop-color="#7fc4ea"/>
-          <stop offset="55%" stop-color="#1e7fc2"/>
-          <stop offset="100%" stop-color="#0b3d6b"/>
-        </radialGradient>
-      </defs>
       <g class="eye-lid">
         <path d="M 20 70 Q 120 16 220 70 Q 120 124 20 70 Z"
               fill="none" stroke="#0b1f3a" stroke-width="3.5" stroke-linejoin="round"/>
         <circle cx="120" cy="70" r="30" fill="#0b1f3a"/>
-        <circle cx="120" cy="70" r="27" fill="url(#irisGradLoader)"/>
-        <circle cx="120" cy="70" r="11" fill="#03101c"/>
-        <circle cx="111" cy="61" r="4.5" fill="#ffffff"/>
+        <circle cx="120" cy="70" r="11" fill="#ffffff"/>
+        <circle cx="108" cy="58" r="4.5" fill="#0b1f3a"/>
       </g>
     </svg>
   </div>
@@ -1246,23 +1233,15 @@
           <span class="service-plus">+</span>
         </button>
 
-        <!-- ===== MINIMAL LUXURY EYE ===== -->
+        <!-- ===== MINIMAL MONOCHROME NAVY EYE ===== -->
         <div class="eye-card" aria-label="Οφθαλμολογική φροντίδα">
           <svg class="eye-svg" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Μάτι που ανοιγοκλείνει">
-            <defs>
-              <radialGradient id="irisGrad" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#7fc4ea"/>
-                <stop offset="55%" stop-color="#1e7fc2"/>
-                <stop offset="100%" stop-color="#0b3d6b"/>
-              </radialGradient>
-            </defs>
             <g class="eye-lid">
               <path d="M 20 70 Q 120 16 220 70 Q 120 124 20 70 Z"
                     fill="none" stroke="#0b1f3a" stroke-width="3.5" stroke-linejoin="round"/>
               <circle cx="120" cy="70" r="30" fill="#0b1f3a"/>
-              <circle cx="120" cy="70" r="27" fill="url(#irisGrad)"/>
-              <circle cx="120" cy="70" r="11" fill="#03101c"/>
-              <circle cx="111" cy="61" r="4.5" fill="#ffffff"/>
+              <circle cx="120" cy="70" r="11" fill="#ffffff"/>
+              <circle cx="108" cy="58" r="4.5" fill="#0b1f3a"/>
             </g>
           </svg>
         </div>
@@ -1385,7 +1364,7 @@
         }
       });
 
-      /* ===== HEADER SCROLL STATE (subtle shadow) ===== */
+      /* ===== HEADER SCROLL STATE ===== */
       var lastScrollY = 0;
       var ticking = false;
 
