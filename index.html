@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ — Χειρουργός Οφθαλμίατρος</title>
 
   <link id="favicon" rel="icon" type="image/svg+xml" href="" />
@@ -50,6 +50,7 @@
       --eye-black: #0a0a0a;
 
       --nav-height: 96px;
+      --gutter: clamp(20px, 4vw, 48px);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 
@@ -76,6 +77,7 @@
       color: var(--ink);
       overflow-x: hidden;
       line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body.menu-open,
@@ -83,6 +85,7 @@
     body.modal-open { overflow: hidden; }
 
     a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
 
     /* ================= LOADING SCREEN ================= */
     .loader-overlay {
@@ -95,6 +98,7 @@
       align-items: center;
       justify-content: center;
       gap: 34px;
+      padding: 24px;
       opacity: 1;
       visibility: visible;
       transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s;
@@ -107,12 +111,11 @@
     }
 
     .loader-name {
-      font-size: clamp(18px, 2.4vw, 24px);
+      font-size: clamp(16px, 4.2vw, 24px);
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       color: var(--navy-deep);
       text-align: center;
-      padding: 0 24px;
       opacity: 0;
       transform: translateY(-6px);
       animation: loaderFadeIn 1s var(--ease-out-expo) 0.15s forwards;
@@ -120,16 +123,16 @@
 
     .loader-name-sub {
       display: block;
-      font-size: clamp(10px, 1.2vw, 11px);
+      font-size: clamp(9px, 2.4vw, 11px);
       font-weight: 500;
-      letter-spacing: 0.32em;
+      letter-spacing: 0.3em;
       color: var(--muted);
       margin-top: 8px;
       text-transform: uppercase;
     }
 
     .loader-eye {
-      width: clamp(150px, 24vw, 220px);
+      width: clamp(140px, 42vw, 220px);
       height: auto;
       display: block;
       opacity: 0;
@@ -140,7 +143,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= EYE ANIMATION (smooth, natural) ================= */
+    /* ================= EYE ANIMATION ================= */
     .eye-lid {
       transform-origin: 50% 50%;
       animation: eyeBlink 5.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
@@ -172,10 +175,11 @@
       max-width: 1360px;
       height: 100%;
       margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 48px);
+      padding: 0 var(--gutter);
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
+      gap: 16px;
     }
 
     .brand {
@@ -183,6 +187,8 @@
       display: flex;
       flex-direction: column;
       line-height: 1.25;
+      min-width: 0;
+      cursor: pointer;
       transition: opacity 0.3s ease;
     }
 
@@ -193,6 +199,7 @@
       font-weight: 700;
       letter-spacing: 0.09em;
       color: var(--navy-deep);
+      white-space: nowrap;
     }
 
     .brand-sub {
@@ -202,6 +209,7 @@
       color: var(--muted);
       text-transform: uppercase;
       margin-top: 2px;
+      white-space: nowrap;
     }
 
     .desktop-nav {
@@ -218,6 +226,7 @@
       padding: 6px 0;
       color: var(--ink-3);
       transition: color 0.3s ease;
+      white-space: nowrap;
     }
 
     .nav-link::after {
@@ -249,7 +258,6 @@
       gap: 24px;
     }
 
-    /* Τηλέφωνο ΧΩΡΙΣ πλαίσιο */
     .header-phone {
       font-size: 14px;
       font-weight: 600;
@@ -257,6 +265,7 @@
       color: var(--navy-deep);
       position: relative;
       padding: 6px 0;
+      white-space: nowrap;
       transition: color 0.3s ease;
     }
 
@@ -280,21 +289,22 @@
 
     .burger-btn {
       display: none;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       background: transparent;
       border: none;
       cursor: pointer;
       position: relative;
       z-index: 1100;
       padding: 0;
+      align-items: center;
+      justify-content: center;
     }
 
     .burger-lines {
       position: relative;
       width: 24px;
       height: 14px;
-      margin: 0 auto;
     }
 
     .burger-lines span {
@@ -314,6 +324,7 @@
     .burger-btn.is-active .burger-lines span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
     .burger-btn.is-active .burger-lines span:nth-child(3) { top: 6.5px; transform: rotate(-45deg); }
 
+    /* Mobile menu */
     .mobile-menu {
       position: fixed;
       inset: 0;
@@ -322,7 +333,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0 clamp(28px, 8vw, 48px);
+      padding: 0 var(--gutter);
       opacity: 0;
       visibility: hidden;
       transform: translateY(-10px);
@@ -331,7 +342,7 @@
 
     .mobile-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
 
-    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+    .mobile-nav-list { list-style: none; display: flex; flex-direction: column; gap: 24px; }
 
     .mobile-nav-item {
       opacity: 0;
@@ -347,7 +358,7 @@
     .mobile-menu.is-open .mobile-nav-item:nth-child(5) { transition-delay: 0.30s; }
 
     .mobile-nav-link {
-      font-size: 30px;
+      font-size: clamp(24px, 6.5vw, 30px);
       font-weight: 500;
       letter-spacing: 0.02em;
       display: inline-block;
@@ -359,11 +370,53 @@
     .mobile-nav-link:active,
     .mobile-nav-link.active { border-bottom-color: var(--navy-deep); color: var(--navy-deep); }
 
+    /* Τηλέφωνο μέσα στο mobile menu */
+    .mobile-menu-phone {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+    }
+
+    .mobile-menu.is-open .mobile-menu-phone {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.36s;
+    }
+
+    .mobile-menu-phone-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--sea);
+    }
+
+    .mobile-menu-phone-link {
+      font-size: clamp(20px, 5.5vw, 24px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--navy-deep);
+      padding: 6px 0;
+      display: inline-block;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .mobile-menu-phone-link:active {
+      border-bottom-color: var(--navy-deep);
+    }
+
     /* ================= SHARED ================= */
     .page-section {
       max-width: 1360px;
       margin: 0 auto;
-      padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 48px);
+      padding: clamp(64px, 9vw, 128px) var(--gutter);
       border-bottom: 1px solid var(--hairline);
       scroll-margin-top: var(--nav-height);
       position: relative;
@@ -372,8 +425,8 @@
     .page-section:last-of-type { border-bottom: none; }
 
     .section-header {
-      padding-bottom: 24px;
-      margin-bottom: clamp(44px, 5.5vw, 68px);
+      padding-bottom: 22px;
+      margin-bottom: clamp(36px, 5.5vw, 68px);
       position: relative;
     }
 
@@ -410,17 +463,18 @@
       height: 1px;
       background-color: var(--sea);
       opacity: 0.7;
+      flex-shrink: 0;
     }
 
     .section-title {
-      font-size: clamp(30px, 4vw, 48px);
+      font-size: clamp(28px, 4vw, 48px);
       font-weight: 300;
       letter-spacing: 0.01em;
       color: var(--navy-deep);
       line-height: 1.15;
     }
 
-    /* ================= HERO FULLSCREEN ================= */
+    /* ================= HERO ================= */
     .hero-ambient {
       position: relative;
       width: 100vw;
@@ -429,11 +483,13 @@
       margin-left: -50vw;
       margin-right: -50vw;
       height: calc(100vh - var(--nav-height));
-      min-height: 520px;
+      height: calc(100svh - var(--nav-height));
+      min-height: 420px;
       overflow: hidden;
       background-color: var(--navy-deep);
       contain: layout paint style;
       isolation: isolate;
+      scroll-margin-top: var(--nav-height);
     }
 
     .hero-ambient-img {
@@ -458,15 +514,12 @@
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-ambient-img { animation: none; }
-    }
-
     /* ================= SERVICES GRID ================= */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
+      align-items: stretch;
     }
 
     .service-card {
@@ -484,9 +537,9 @@
                   background-color 0.4s ease;
       cursor: pointer;
       min-height: 88px;
+      height: 100%;
       width: 100%;
       text-align: left;
-      font-family: inherit;
       position: relative;
       overflow: hidden;
     }
@@ -494,7 +547,7 @@
     .service-card::before {
       content: "";
       position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       background: linear-gradient(135deg, rgba(30, 127, 194, 0.03), rgba(11, 61, 107, 0.01));
       opacity: 0;
       transition: opacity 0.4s ease;
@@ -549,6 +602,7 @@
       align-items: center;
       justify-content: center;
       min-height: 88px;
+      height: 100%;
       padding: 0;
       background: transparent;
       border: none;
@@ -594,11 +648,13 @@
       width: 100%;
       max-width: 620px;
       max-height: 85vh;
+      max-height: 85svh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: #ffffff;
       border: 1px solid var(--navy-deep);
       border-top: 3px solid var(--navy-deep);
-      padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px) clamp(28px, 4vw, 40px);
+      padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px) clamp(24px, 4vw, 40px);
       box-shadow: var(--shadow-lg);
       transform: scale(0.94) translateY(8px);
       opacity: 0;
@@ -631,13 +687,14 @@
     }
 
     .service-modal-title {
-      font-size: clamp(22px, 2.6vw, 30px);
+      font-size: clamp(20px, 2.6vw, 30px);
       font-weight: 400;
       letter-spacing: 0.01em;
       color: var(--navy-deep);
       line-height: 1.3;
-      margin-bottom: 20px;
-      padding-bottom: 18px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      padding-right: 44px;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -651,10 +708,10 @@
 
     .service-modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 40px;
-      height: 40px;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -665,7 +722,6 @@
       line-height: 1;
       cursor: pointer;
       transition: background-color 0.3s ease, color 0.3s ease, transform 0.4s var(--ease-out-expo), border-color 0.3s ease;
-      font-family: inherit;
     }
 
     .service-modal-close:hover {
@@ -692,7 +748,7 @@
     }
 
     .bio-text-space p {
-      font-size: clamp(15.5px, 1.25vw, 17px);
+      font-size: clamp(15px, 1.25vw, 17px);
       line-height: 1.85;
       color: var(--ink-3);
       text-align: justify;
@@ -710,7 +766,7 @@
     }
 
     .bio-text-space .bio-list li {
-      font-size: clamp(15.5px, 1.25vw, 17px);
+      font-size: clamp(15px, 1.25vw, 17px);
       line-height: 1.85;
       color: var(--ink-3);
       padding-left: 22px;
@@ -740,9 +796,7 @@
       transition: box-shadow 0.5s var(--ease-out-expo);
     }
 
-    .bio-photo-wrap:hover {
-      box-shadow: var(--shadow-lg);
-    }
+    .bio-photo-wrap:hover { box-shadow: var(--shadow-lg); }
 
     .bio-photo-wrap img {
       width: 100%;
@@ -760,6 +814,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 44px 64px;
+      align-items: stretch;
     }
 
     .review-entry {
@@ -768,8 +823,8 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
-      transition: border-color 0.4s ease;
       position: relative;
+      height: 100%;
     }
 
     .review-entry::before {
@@ -783,14 +838,13 @@
       transition: width 0.7s var(--ease-out-expo);
     }
 
-    .review-entry:hover::before {
-      width: 48px;
-    }
+    .review-entry:hover::before { width: 48px; }
 
     .review-quote {
       font-size: 15.5px;
       line-height: 1.85;
       color: var(--ink-2);
+      flex: 1;
     }
 
     .review-author {
@@ -812,7 +866,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 20px 0;
+      padding: 20px 0 0;
       position: relative;
     }
 
@@ -839,6 +893,7 @@
       font-weight: 500;
       letter-spacing: 0.015em;
       color: var(--ink);
+      word-break: break-word;
     }
 
     .contact-value a {
@@ -861,9 +916,7 @@
       transition: box-shadow 0.5s var(--ease-out-expo);
     }
 
-    .contact-map-wrapper:hover {
-      box-shadow: var(--shadow-lg);
-    }
+    .contact-map-wrapper:hover { box-shadow: var(--shadow-lg); }
 
     .contact-map-frame {
       width: 100%;
@@ -876,6 +929,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 16px 24px;
       border-top: 1px solid var(--hairline);
       font-size: 12px;
@@ -890,6 +944,7 @@
       color: var(--navy-deep);
       font-weight: 600;
       transition: opacity 0.3s ease;
+      white-space: nowrap;
     }
 
     .contact-map-link:hover { opacity: 0.65; }
@@ -955,30 +1010,109 @@
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1024px) {
       .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .desktop-nav { gap: 28px; }
     }
 
     @media (max-width: 900px) {
-      :root { --nav-height: 80px; }
+      :root { --nav-height: 76px; }
+
       .desktop-nav { display: none; }
-      .burger-btn { display: flex; align-items: center; justify-content: center; }
-      .header-inner { grid-template-columns: auto 1fr auto; }
-      .bio-grid { grid-template-columns: 1fr; gap: 36px; }
-      .bio-photo-wrap { max-width: 420px; margin: 0 auto; }
-      .reviews-grid { grid-template-columns: 1fr; gap: 36px; }
-      .contact-details { grid-template-columns: 1fr; gap: 32px; }
+      .burger-btn { display: flex; }
+
+      .header-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+
+      /* Το τηλέφωνο κρύβεται στο header και μπαίνει στο burger menu */
+      .header-phone { display: none; }
+
+      .brand-name { font-size: 15px; letter-spacing: 0.07em; }
+      .brand-sub  { font-size: 9px; letter-spacing: 0.2em; }
+
+      .header-right { gap: 12px; }
+
+      .bio-grid { grid-template-columns: 1fr; gap: 32px; }
+      .bio-photo-wrap { max-width: 460px; margin: 0 auto; aspect-ratio: 4 / 5; }
+
+      .reviews-grid { grid-template-columns: 1fr; gap: 32px; }
+
+      .contact-details { grid-template-columns: 1fr; gap: 28px; }
       .contact-map-frame { height: 340px; }
-      .hero-ambient { min-height: 420px; }
+
+      /* ===== HERO ΣΕ ΚΙΝΗΤΟ: ΟΛΟΚΛΗΡΗ Η ΕΙΚΟΝΑ ΟΡΙΖΟΝΤΙΑ, ΧΩΡΙΣ BACKGROUND ===== */
+      .hero-ambient {
+        width: 100%;
+        left: auto;
+        right: auto;
+        margin-left: 0;
+        margin-right: 0;
+        height: auto;
+        min-height: 0;
+        background-color: transparent;
+        overflow: visible;
+      }
+
+      .hero-ambient-img {
+        position: static;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: cover;
+        object-position: center center;
+        display: block;
+        transform: none;
+        animation: none;
+      }
+
+      /* Η ενότητα Ιατρείο αμέσως μετά, χωρίς επιπλέον κενό */
+      #iatreio {
+        padding-top: clamp(40px, 8vw, 72px);
+      }
     }
 
-    @media (max-width: 600px) {
-      .services-grid { grid-template-columns: 1fr; }
-      .contact-map-frame { height: 280px; }
+    @media (max-width: 680px) {
+      .services-grid { grid-template-columns: 1fr; gap: 14px; }
+
+      .service-card { padding: 20px 20px; min-height: 80px; }
+      .service-card-title { font-size: 14px; }
+
+      .eye-card { min-height: 80px; }
+      .eye-svg { max-width: 150px; }
+
+      .contact-map-frame { height: 300px; }
+
       .contact-map-bar {
         flex-direction: column;
-        gap: 8px;
         align-items: flex-start;
+        gap: 8px;
+        padding: 14px 18px;
       }
-      .hero-ambient { min-height: 360px; }
+      .contact-map-link { white-space: normal; }
+
+      .stagger.is-visible .service-card,
+      .stagger.is-visible .eye-card { transition-delay: 0s !important; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --nav-height: 68px; }
+
+      .brand-name { font-size: 13.5px; letter-spacing: 0.05em; }
+      .brand-sub  { font-size: 8.5px; letter-spacing: 0.18em; }
+
+      .section-title { font-size: clamp(24px, 7vw, 30px); }
+      .section-kicker { font-size: 10px; letter-spacing: 0.22em; }
+
+      .service-modal-panel {
+        padding: 28px 20px 24px;
+        max-height: 90vh;
+        max-height: 90svh;
+      }
+      .service-modal-title { font-size: 19px; }
+      .service-modal-body { font-size: 15px; }
+
+      .contact-value { font-size: 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -987,40 +1121,29 @@
         transform: none !important;
         transition: none !important;
       }
+      .hero-ambient-img { animation: none; }
     }
   </style>
 </head>
 <body class="is-loading">
 
-  <!-- ================= LOADING SCREEN (3.5s) ================= -->
+  <!-- ================= LOADING SCREEN ================= -->
   <div class="loader-overlay" id="loader" aria-hidden="true">
     <div class="loader-name">
       ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ
       <span class="loader-name-sub">Χειρουργός Οφθαλμίατρος</span>
     </div>
 
-    <!-- Eye matching reference image -->
     <svg class="loader-eye eye-svg" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Μάτι">
       <g class="eye-lid">
-        <!-- Outer upper lid (thick arch, extended tips) -->
         <path d="M 12 82 C 34 26, 86 14, 120 14 C 154 14, 206 26, 228 82"
               fill="none" stroke="#0a0a0a" stroke-width="9" stroke-linecap="round"/>
-
-        <!-- Inner upper lid (lower arch, sitting under outer) -->
         <path d="M 22 82 C 44 46, 86 32, 120 32 C 154 32, 196 46, 218 82"
               fill="none" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round"/>
-
-        <!-- Lower lid -->
         <path d="M 22 82 C 48 114, 92 130, 120 130 C 148 130, 192 114, 218 82"
               fill="none" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round"/>
-
-        <!-- Iris (blue) -->
         <circle cx="120" cy="82" r="40" fill="#4da8c9"/>
-
-        <!-- Pupil (black) -->
         <circle cx="120" cy="82" r="26" fill="#0a0a0a"/>
-
-        <!-- Glint (white circle top-right of pupil) -->
         <circle cx="134" cy="66" r="11" fill="#ffffff"/>
       </g>
     </svg>
@@ -1030,7 +1153,7 @@
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
 
-      <a href="#archiki" class="brand" aria-label="ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ Αρχική">
+      <a href="#archiki" class="brand" id="brandHome" aria-label="Επιστροφή στην αρχική">
         <span class="brand-name">ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ</span>
         <span class="brand-sub">ΧΕΙΡΟΥΡΓΟΣ ΟΦΘΑΛΜΙΑΤΡΟΣ</span>
       </a>
@@ -1067,20 +1190,26 @@
       <li class="mobile-nav-item"><a href="#axiologiseis" class="mobile-nav-link">Αξιολογήσεις</a></li>
       <li class="mobile-nav-item"><a href="#epikoinonia" class="mobile-nav-link">Επικοινωνία</a></li>
     </ul>
+
+    <!-- Τηλέφωνο κάτω από τις ενότητες -->
+    <div class="mobile-menu-phone">
+      <span class="mobile-menu-phone-label">Τηλέφωνο</span>
+      <a href="tel:+302316010005" class="mobile-menu-phone-link">2316 010 005</a>
+    </div>
   </div>
 
   <!-- ================= MAIN ================= -->
   <main>
 
-    <!-- HERO FULLSCREEN -->
-    <section class="hero-ambient" aria-label="Εισαγωγική εικόνα ιατρείου">
+    <!-- HERO -->
+    <section id="archiki" class="hero-ambient" aria-label="Εισαγωγική εικόνα ιατρείου">
       <img
         src="elefdii.jpg"
         alt="Ιατρείο Δέσποινας Ελευθεριάδου — Χειρουργός Οφθαλμίατρος"
         class="hero-ambient-img"
         decoding="async"
         fetchpriority="high"
-        onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #0b1f3a 0%, #1e7fc2 100%)';"
+        onerror="this.style.display='none';"
       />
     </section>
 
@@ -1310,7 +1439,7 @@
         </div>
       </div>
 
-      <!-- ΔΙΑΔΡΑΣΤΙΚΟΣ ΧΑΡΤΗΣ ΜΕ PLACE ID -->
+      <!-- ΔΙΑΔΡΑΣΤΙΚΟΣ ΧΑΡΤΗΣ -->
       <div class="contact-map-wrapper reveal">
         <iframe
           class="contact-map-frame"
@@ -1358,6 +1487,7 @@
       var desktopLinks = document.querySelectorAll('.nav-link');
       var sections = document.querySelectorAll('.page-section');
       var header = document.getElementById('siteHeader');
+      var brandHome = document.getElementById('brandHome');
 
       function toggleMenu(forceState) {
         var isOpen = typeof forceState === 'boolean'
@@ -1385,16 +1515,35 @@
         }
       });
 
+      /* ===== LOGO CLICK -> ΟΜΑΛΗ ΕΠΙΣΤΡΟΦΗ ΣΤΗΝ ΑΡΧΙΚΗ ===== */
+      if (brandHome) {
+        brandHome.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (mobileMenu.classList.contains('is-open')) {
+            toggleMenu(false);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (history.replaceState) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          desktopLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#iatreio');
+          });
+          mobileLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#iatreio');
+          });
+        });
+      }
+
       /* ===== HEADER SCROLL STATE ===== */
-      var lastScrollY = 0;
       var ticking = false;
 
       function onScroll() {
-        lastScrollY = window.scrollY || window.pageYOffset;
+        var y = window.scrollY || window.pageYOffset;
         if (!ticking) {
           window.requestAnimationFrame(function () {
             if (header) {
-              header.classList.toggle('is-scrolled', lastScrollY > 8);
+              header.classList.toggle('is-scrolled', y > 8);
             }
             ticking = false;
           });
