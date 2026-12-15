@@ -376,55 +376,42 @@
       color: var(--navy);
     }
 
-    /* ================= HERO / ABOVE IATREIO ================= */
+    /* ================= HERO FULLSCREEN ================= */
     .hero-ambient {
       position: relative;
-      width: 100%;
-      height: clamp(280px, 42vw, 560px);
+      width: 100vw;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      height: calc(100vh - var(--nav-height));
+      min-height: 520px;
       overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      background-color: #0a0a0a;
+      background-color: #0b1f3a;
       contain: layout paint;
     }
 
     .hero-ambient-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
+      object-position: center center;
       display: block;
       image-rendering: -webkit-optimize-contrast;
       image-rendering: crisp-edges;
-      backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
       transform: translateZ(0) scale(1);
       transform-origin: center center;
       will-change: transform;
       animation: ambientZoom 24s ease-in-out infinite alternate;
-      /* GPU layer */
-      filter: translateZ(0);
     }
 
     @keyframes ambientZoom {
-      0% {
-        transform: translateZ(0) scale(1);
-      }
-      100% {
-        transform: translateZ(0) scale(1.075);
-      }
-    }
-
-    .hero-ambient::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(11, 61, 107, 0.08) 0%,
-        rgba(11, 61, 107, 0.0) 35%,
-        rgba(11, 61, 107, 0.18) 100%
-      );
-      pointer-events: none;
+      0%   { transform: translateZ(0) scale(1); }
+      100% { transform: translateZ(0) scale(1.07); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -805,6 +792,7 @@
       .reviews-grid { grid-template-columns: 1fr; gap: 36px; }
       .contact-details { grid-template-columns: 1fr; gap: 32px; }
       .contact-map-frame { height: 340px; }
+      .hero-ambient { min-height: 420px; }
     }
 
     @media (max-width: 600px) {
@@ -815,6 +803,7 @@
         gap: 8px;
         align-items: flex-start;
       }
+      .hero-ambient { min-height: 360px; }
     }
   </style>
 </head>
@@ -902,7 +891,7 @@
   <!-- ================= MAIN ================= -->
   <main>
 
-    <!-- HERO AMBIENT ΠΑΝΩ ΑΠΟ ΤΟ ΙΑΤΡΕΙΟ -->
+    <!-- HERO FULLSCREEN ΠΑΝΩ ΑΠΟ ΤΟ ΙΑΤΡΕΙΟ -->
     <section class="hero-ambient" aria-label="Εισαγωγική εικόνα ιατρείου">
       <img
         src="elefdii.jpg"
