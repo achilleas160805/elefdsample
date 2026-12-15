@@ -560,23 +560,52 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: clamp(32px, 5vw, 64px);
-      align-items: start;
+      align-items: center; /* κάθετη ευθυγράμμιση κέντρο */
     }
 
     .bio-text-space {
-      min-height: 380px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       gap: 18px;
+      padding: 8px 0;
     }
 
     .bio-text-space p {
-      font-size: clamp(16px, 1.35vw, 18.5px);
-      line-height: 1.9;
+      font-size: clamp(15.5px, 1.25vw, 17.5px);
+      line-height: 1.85;
       color: var(--fg);
       text-align: justify;
       hyphens: auto;
+    }
+
+    .bio-text-space p + p { margin-top: 4px; }
+
+    .bio-text-space .bio-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      padding: 0;
+      margin: 4px 0 0;
+    }
+
+    .bio-text-space .bio-list li {
+      font-size: clamp(15.5px, 1.25vw, 17.5px);
+      line-height: 1.85;
+      color: var(--fg);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .bio-text-space .bio-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 8px;
+      height: 1px;
+      background-color: var(--navy);
+      opacity: 0.6;
     }
 
     .bio-photo-wrap {
@@ -586,6 +615,7 @@
       overflow: hidden;
       aspect-ratio: 4 / 5;
       position: relative;
+      align-self: center;
     }
 
     .bio-photo-wrap img {
@@ -839,24 +869,34 @@
 
       <div class="bio-grid">
         <div class="bio-text-space reveal">
+
           <p>
-Η Δέσποινα Ελευθεριάδου απέκτησε το πτυχίο της Ιατρικής (MD) από το Πανεπιστήμιο Θεσσαλίας (1998 - 2005) 
-            και στη συνέχεια απέκτησε τον τίτλο της Ειδικού Οφθαλμιάτρου στην Οφθαλμολογική Κλινική του Γ.Ν.Θ. «Γ. Παπανικολάου» (2009 - 2014).
-
-Κατά την επαγγελματική της πορεία, υπηρέτησε ως Επιμελήτρια Β' στην 3η Υγειονομική Περιφέρεια Μακεδονίας, στην Ελλάδα (2015 - 2018). 
-            Από το 2019 έως σήμερα αποτελεί μέλος του Επιστημονικού Προσωπικού της Οφθαλμολογικής Μονάδας Ημερήσιας Νοσηλείας LM Vision (Λεωνίδας Μαυρουδής) στην Ελλάδα, 
-            με την οποία διατηρεί συνεργασία.
-
-Είναι μέλος των ακόλουθων συλλόγων:
-
-* Ελληνική Παιδοοφθαλμολογική Εταιρία
-* European Society of Cataract and Refractive Surgery
-* Ελληνική Εταιρία Ενδοφακών και Διαθλαστικής Χειρουργικής
-* Ιατρικός Σύλλογος Βορείου Ελλάδας
-* Οφθαλμολογική Εταιρεία Βορείου Ελλάδος
-
-Γνωρίζει Αγγλικά και Ελληνικά.
+            Η Δέσποινα Ελευθεριάδου απέκτησε το πτυχίο της Ιατρικής (MD) από το
+            Πανεπιστήμιο Θεσσαλίας (1998 – 2005) και στη συνέχεια απέκτησε τον τίτλο
+            της Ειδικού Οφθαλμιάτρου στην Οφθαλμολογική Κλινική του Γ.Ν.Θ.
+            «Γ. Παπανικολάου» (2009 – 2014).
           </p>
+
+          <p>
+            Κατά την επαγγελματική της πορεία, υπηρέτησε ως Επιμελήτρια Β’ στην
+            3η Υγειονομική Περιφέρεια Μακεδονίας, στην Ελλάδα (2015 – 2018).
+            Από το 2019 έως σήμερα αποτελεί μέλος του Επιστημονικού Προσωπικού
+            της Οφθαλμολογικής Μονάδας Ημερήσιας Νοσηλείας LM Vision (Λεωνίδας
+            Μαυρουδής) στην Ελλάδα, με την οποία διατηρεί συνεργασία.
+          </p>
+
+          <p>Είναι μέλος των ακόλουθων συλλόγων:</p>
+
+          <ul class="bio-list">
+            <li>Ελληνική Παιδοφθαλμολογική Εταιρία</li>
+            <li>European Society of Cataract and Refractive Surgery</li>
+            <li>Ελληνική Εταιρία Ενδοφακών και Διαθλαστικής Χειρουργικής</li>
+            <li>Ιατρικός Σύλλογος Βορείου Ελλάδας</li>
+            <li>Οφθαλμολογική Εταιρεία Βορείου Ελλάδος</li>
+          </ul>
+
+          <p>Γνωρίζει Αγγλικά και Ελληνικά.</p>
+
         </div>
 
         <div class="bio-photo-wrap reveal">
@@ -1039,7 +1079,7 @@
         </div>
         <div class="contact-block">
           <span class="contact-label">Διεύθυνση</span>
-          <span class="contact-value">Πλατεία Παραμάνα 4, Θέρμη 570 01</span>
+          <span class="contact-value">Προσθέστε διεύθυνση</span>
         </div>
         <div class="contact-block">
           <span class="contact-label">Email</span>
