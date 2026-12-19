@@ -516,11 +516,7 @@
     /* ================= HERO ================= */
     .hero-ambient {
       position: relative;
-      width: 100vw;
-      left: 50%;
-      right: 50%;
-      margin-left: -50vw;
-      margin-right: -50vw;
+      width: 100%;
       height: calc(100vh - var(--nav-height));
       height: calc(100svh - var(--nav-height));
       min-height: 420px;
@@ -1284,29 +1280,23 @@
 
       .hero-ambient {
         width: 100%;
-        left: auto;
-        right: auto;
-        margin-left: 0;
-        margin-right: 0;
-        height: auto;
-        min-height: 0;
-        background-color: transparent;
-        overflow: visible;
+        height: calc(100vh - var(--nav-height));
+        height: calc(100svh - var(--nav-height));
+        min-height: 360px;
+        background-color: var(--navy-deep);
+        overflow: hidden;
       }
 
-      .hero-ambient::after { display: none; }
+      .hero-ambient::after { display: block; }
 
       .hero-ambient-img {
-        position: static;
-        inset: auto;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: auto;
-        max-height: none;
+        height: 100%;
         object-fit: cover;
         object-position: center center;
         display: block;
-        transform: none;
-        animation: none;
       }
     }
 
@@ -1761,7 +1751,7 @@
       setTimeout(function () {
         if (loader) loader.classList.add('is-hidden');
         document.body.classList.remove('is-loading');
-      }, 1200);
+      }, 3000);
     });
 
     document.addEventListener('DOMContentLoaded', function () {
