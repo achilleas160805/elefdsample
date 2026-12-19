@@ -550,8 +550,17 @@
       display: block;
       transform: translate3d(0, 0, 0);
       will-change: transform;
-      animation: heroEntryZoom 2.8s var(--ease-out-expo) 1 both;
+      animation: heroKenBurns 18s ease-in-out infinite alternate;
       animation-play-state: paused;
+    }
+
+    body:not(.is-loading) .hero-ambient-img {
+      animation-play-state: running;
+    }
+
+    @keyframes heroKenBurns {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-1%, -0.8%, 0) scale(1.08); }
     }
 
     body:not(.is-loading) .hero-ambient-img {
@@ -946,6 +955,16 @@
 
     .review-entry:hover::before { width: 84px; }
 
+    .review-stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-3);
+      font-size: 14px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+    }
+
     .review-quote {
       font-size: 15.5px;
       line-height: 1.85;
@@ -959,6 +978,25 @@
       text-transform: uppercase;
       letter-spacing: 0.18em;
       color: var(--muted);
+    }
+
+    .reviews-note {
+      margin-top: clamp(32px, 4vw, 48px);
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .reviews-note a {
+      color: var(--navy-deep);
+      font-weight: 600;
+      border-bottom: 1px solid var(--navy-deep);
+      padding-bottom: 2px;
+      transition: opacity 0.3s ease;
+    }
+
+    .reviews-note a:hover {
+      opacity: 0.7;
     }
 
     /* ================= CONTACT ================= */
@@ -1599,14 +1637,29 @@
       </div>
       <div class="reviews-grid">
         <article class="review-entry reveal">
-          <p class="review-quote">«Εξαιρετική γιατρός, πολύ προσεκτική και αναλυτική.»</p>
-          <span class="review-author">Κριτική Google</span>
+          <div class="review-stars" aria-label="5 στα 5 αστέρια">★★★★★</div>
+          <p class="review-quote">«Γνωρίσαμε την κυρία Ελευθεριάδου όταν χρειάστηκε η μητέρα μου, η οποία έχει σοβαρά προβλήματα υγείας, να χειρουργηθεί και στα δύο μάτια για καταρράκτη. Η εξέτασή της ήταν λεπτομερής με έμφαση στο ιατρικό ιστορικό της μητέρας μου…»</p>
+          <span class="review-author">El Sim</span>
         </article>
         <article class="review-entry reveal">
-          <p class="review-quote">«Άριστη εξυπηρέτηση και επαγγελματισμός.»</p>
-          <span class="review-author">Αξιολόγηση ασθενούς</span>
+          <div class="review-stars" aria-label="5 στα 5 αστέρια">★★★★★</div>
+          <p class="review-quote">«Εξαιρετική γιατρός. Την επισκέφθηκα για έλεγχο μυωπίας και από την πρώτη στιγμή ήταν ευγενική και πολύ διαθέσιμη. Μου εξήγησε αναλυτικά κάθε βήμα της εξέτασης και τι σημαίνουν τα αποτελέσματα και απάντησε σε όλες τις απορίες μου…»</p>
+          <span class="review-author">Ολυμπία Κοπαΐδου</span>
+        </article>
+        <article class="review-entry reveal">
+          <div class="review-stars" aria-label="5 στα 5 αστέρια">★★★★★</div>
+          <p class="review-quote">«Εξαιρετική γιατρός, με άριστη επιστημονική κατάρτιση και πραγματικό ενδιαφέρον για τον ασθενή. Η εξέταση ήταν λεπτομερής και προσεκτική, ενώ η ευγένεια και η ανθρώπινη προσέγγισή της σε κάνουν να αισθάνεσαι αμέσως ασφάλεια και εμπιστοσύνη. Τη συνιστώ ανεπιφύλακτα και της εύχομαι κάθε επιτυχία!»</p>
+          <span class="review-author">Asimina Dimitriou</span>
+        </article>
+        <article class="review-entry reveal">
+          <div class="review-stars" aria-label="5 στα 5 αστέρια">★★★★★</div>
+          <p class="review-quote">«Εξαιρετική γιατρός η κα Ελευθεριάδου, ευγενική με υπομονή, προσιτή. πρόθυμη να λύσει κάθε απορία, προσεκτική και λεπτομερής στην εξέταση, εμπνέει εμπιστοσύνη.»</p>
+          <span class="review-author">ΙΩΑΝΝΑ ΤΖΟΥΝΗ</span>
         </article>
       </div>
+      <p class="reviews-note reveal">
+        <a href="#epikoinonia">Δείτε όλες τις κριτικές live σε Google και Doctoranytime</a>
+      </p>
     </section>
 
     <!-- 4. ΕΠΙΚΟΙΝΩΝΙΑ -->
@@ -1666,7 +1719,7 @@
         </div>
         <div class="contact-block">
           <span class="contact-label">Email</span>
-          <span class="contact-value"><a href="mailto:info@example.com">info@example.com</a></span>
+          <span class="contact-value"><a href="mailto:eleftheriadou@lmvision.gr">eleftheriadou@lmvision.gr</a></span>
         </div>
       </div>
 
