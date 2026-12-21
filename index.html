@@ -1025,130 +1025,30 @@
 
     .bio-photo-wrap:hover img { transform: scale(1.05); }
 
-    /* ================= REVIEWS ================= */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 44px 64px;
-      align-items: stretch;
+    /* ================= INTRO WHITE -> BIO REVEAL ================= */
+    #biografiko {
+      background-color: #ffffff;
     }
 
-    .review-entry {
-      padding-top: 28px;
-      border-top: 1px solid var(--hairline-strong);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      position: relative;
-      height: 100%;
-      transition: transform 0.55s var(--ease-spring);
+    body.is-loading #biografiko .section-kicker,
+    body.is-loading #biografiko .section-title,
+    body.is-loading #biografiko .bio-text-space p,
+    body.is-loading #biografiko .bio-text-space .bio-list li,
+    body.is-loading #biografiko .bio-photo-wrap,
+    body.is-loading #biografiko .bio-photo-wrap img {
+      opacity: 0 !important;
+      transition: none !important;
     }
 
-    .review-entry:hover {
-      transform: translateY(-5px);
+    body.is-loading #biografiko .section-header::after {
+      transform: scaleX(0) !important;
+      transition: none !important;
     }
 
-    .review-entry::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--navy-deep), var(--sea), var(--sea-light));
-      transition: width 1.05s var(--ease-out-expo) 0.2s;
+    body.is-loading #biografiko .section-kicker::before {
+      width: 0 !important;
+      transition: none !important;
     }
-
-    .review-entry.is-visible::before { width: 72px; }
-    .review-entry:hover::before { width: 120px; transition-delay: 0s; }
-
-    .review-stars {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: linear-gradient(90deg, var(--navy-deep), var(--sea), var(--navy-deep));
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-size: 14px;
-      line-height: 1;
-      letter-spacing: 0.08em;
-      animation: starShimmer 4.5s linear infinite;
-    }
-
-    @keyframes starShimmer {
-      to { background-position: 200% center; }
-    }
-
-    .bio-text-space p + p { margin-top: 4px; }
-
-    .bio-text-space .bio-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      padding: 0;
-      margin: 4px 0 0;
-    }
-
-    .bio-text-space .bio-list li {
-      font-size: clamp(15px, 1.25vw, 17px);
-      line-height: 1.85;
-      color: var(--ink-3);
-      padding-left: 22px;
-      position: relative;
-      transition: transform 0.4s var(--ease-out-expo), color 0.3s ease;
-    }
-
-    .bio-text-space .bio-list li:hover {
-      transform: translateX(4px);
-      color: var(--navy-deep);
-    }
-
-    .bio-text-space .bio-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.75em;
-      width: 10px;
-      height: 1px;
-      background-color: var(--navy-deep);
-      opacity: 0.65;
-      transition: width 0.4s var(--ease-out-expo), background-color 0.3s ease;
-    }
-
-    .bio-text-space .bio-list li:hover::before {
-      width: 14px;
-      background-color: var(--sea);
-    }
-
-    .bio-photo-wrap {
-      width: 100%;
-      border: 1px solid var(--hairline);
-      background-color: #fafafa;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      position: relative;
-      align-self: center;
-      box-shadow: var(--shadow-md);
-      transition: box-shadow 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
-    }
-
-    .bio-photo-wrap:hover {
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-4px);
-    }
-
-    .bio-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      transition: transform 1.6s var(--ease-out-expo);
-    }
-
-    .bio-photo-wrap:hover img { transform: scale(1.05); }
 
     /* ================= REVIEWS ================= */
     .reviews-grid {
@@ -2022,7 +1922,15 @@
       var loader = document.getElementById('loader');
       setTimeout(function () {
         if (loader) loader.classList.add('is-hidden');
-        document.body.classList.remove('is-loading');
+        setTimeout(function () {
+          document.body.classList.remove('is-loading');
+          var bioSection = document.getElementById('biografiko');
+          if (bioSection) {
+            bioSection.querySelectorAll('.reveal').forEach(function (el) {
+              el.classList.add('is-visible');
+            });
+          }
+        }, 550);
       }, 3000);
     });
 
