@@ -95,13 +95,13 @@
       top: 0;
       left: 0;
       width: 0%;
-      height: 3px;
+      height: 1.5px;
       background: linear-gradient(90deg, var(--navy-deep) 0%, var(--sea) 55%, var(--sea-light) 100%);
       z-index: 1200;
       pointer-events: none;
       transform-origin: left center;
       transition: width 0.06s linear;
-      box-shadow: 0 0 14px rgba(30, 127, 194, 0.55), 0 1px 4px rgba(127, 196, 234, 0.6);
+      box-shadow: 0 0 8px rgba(30, 127, 194, 0.45);
     }
 
     .scroll-progress::after {
@@ -110,11 +110,11 @@
       right: 0;
       top: 50%;
       transform: translateY(-50%);
-      width: 10px;
-      height: 10px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--sea-light);
-      box-shadow: 0 0 12px 2px rgba(127, 196, 234, 0.85);
+      box-shadow: 0 0 8px 1px rgba(127, 196, 234, 0.75);
       opacity: 0.9;
     }
 
@@ -1435,7 +1435,7 @@
       .header-right { gap: 12px; }
 
       .bio-grid { grid-template-columns: 1fr; gap: 32px; }
-      .bio-photo-wrap { max-width: 460px; margin: 0 auto; aspect-ratio: 4 / 5; }
+      .bio-photo-wrap { order: -1; max-width: 460px; margin: 0 auto; aspect-ratio: 4 / 5; }
 
       .reviews-grid { grid-template-columns: 1fr; gap: 32px; }
 
