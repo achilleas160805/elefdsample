@@ -559,10 +559,6 @@
       100% { transform: translate3d(-1%, -0.8%, 0) scale(1.08); }
     }
 
-    body:not(.is-loading) .hero-ambient-img {
-      animation-play-state: running;
-    }
-
     @keyframes heroEntryZoom {
       0%   { transform: translate3d(0, 0, 0) scale(1.09); filter: brightness(0.92); }
       100% { transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
@@ -1388,14 +1384,14 @@
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
 
-      <a href="#archiki" class="brand" id="brandHome" aria-label="Επιστροφή στην αρχική">
+      <a href="#biografiko" class="brand" id="brandHome" aria-label="Επιστροφή στην αρχική">
         <span class="brand-name">ΕΛΕΥΘΕΡΙΑΔΟΥ ΔΕΣΠΟΙΝΑ</span>
         <span class="brand-sub">ΧΕΙΡΟΥΡΓΟΣ ΟΦΘΑΛΜΙΑΤΡΟΣ</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
-        <a href="#archiki" class="nav-link active">Ιατρείο</a>
-        <a href="#biografiko" class="nav-link">Βιογραφικό</a>
+        <a href="#biografiko" class="nav-link active">Βιογραφικό</a>
+        <a href="#archiki" class="nav-link">Ιατρείο</a>
         <a href="#ypiresies" class="nav-link">Υπηρεσίες</a>
         <a href="#axiologiseis" class="nav-link">Αξιολογήσεις</a>
         <a href="#epikoinonia" class="nav-link">Επικοινωνία</a>
@@ -1419,8 +1415,8 @@
   <!-- ================= MOBILE MENU ================= -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <ul class="mobile-nav-list">
-      <li class="mobile-nav-item"><a href="#archiki" class="mobile-nav-link">Ιατρείο</a></li>
       <li class="mobile-nav-item"><a href="#biografiko" class="mobile-nav-link">Βιογραφικό</a></li>
+      <li class="mobile-nav-item"><a href="#archiki" class="mobile-nav-link">Ιατρείο</a></li>
       <li class="mobile-nav-item"><a href="#ypiresies" class="mobile-nav-link">Υπηρεσίες</a></li>
       <li class="mobile-nav-item"><a href="#axiologiseis" class="mobile-nav-link">Αξιολογήσεις</a></li>
       <li class="mobile-nav-item"><a href="#epikoinonia" class="mobile-nav-link">Επικοινωνία</a></li>
@@ -1434,19 +1430,6 @@
 
   <!-- ================= MAIN ================= -->
   <main>
-
-    <!-- HERO -->
-    <section id="archiki" class="hero-ambient" aria-label="Εισαγωγική εικόνα ιατρείου">
-      <img
-        src="elefdii.jpg"
-        alt="Ιατρείο Δέσποινας Ελευθεριάδου — Χειρουργός Οφθαλμίατρος"
-        class="hero-ambient-img"
-        id="heroImg"
-        decoding="async"
-        fetchpriority="high"
-        onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0b1f3a/7fc4ea?text=elefdii.jpg';"
-      />
-    </section>
 
     <!-- 1. ΒΙΟΓΡΑΦΙΚΟ -->
     <section id="biografiko" class="page-section">
@@ -1492,6 +1475,19 @@
                onerror="this.onerror=null; this.src='https://placehold.co/800x1000/f1f5f9/0b1f3a?text=elefd.jpg';" />
         </div>
       </div>
+    </section>
+
+    <!-- HERO -->
+    <section id="archiki" class="hero-ambient" aria-label="Εισαγωγική εικόνα ιατρείου">
+      <img
+        src="elefdii.jpg"
+        alt="Ιατρείο Δέσποινας Ελευθεριάδου — Χειρουργός Οφθαλμίατρος"
+        class="hero-ambient-img"
+        id="heroImg"
+        decoding="async"
+        fetchpriority="high"
+        onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0b1f3a/7fc4ea?text=elefdii.jpg';"
+      />
     </section>
 
     <!-- 2. ΥΠΗΡΕΣΙΕΣ -->
@@ -1793,7 +1789,7 @@
         }
       });
 
-      /* ===== LOGO & ΙΑΤΡΕΙΟ CLICK -> ΟΜΑΛΗ ΕΠΙΣΤΡΟΦΗ ΣΤΗΝ ΑΡΧΙΚΗ ===== */
+      /* ===== LOGO & ΒΙΟΓΡΑΦΙΚΟ CLICK -> ΟΜΑΛΗ ΕΠΙΣΤΡΟΦΗ ΣΤΗΝ ΑΡΧΙΚΗ ===== */
       function goHome(e) {
         e.preventDefault();
         if (mobileMenu.classList.contains('is-open')) {
@@ -1808,10 +1804,10 @@
           }
         }
         desktopLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#archiki');
+          link.classList.toggle('active', link.getAttribute('href') === '#biografiko');
         });
         mobileLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#archiki');
+          link.classList.toggle('active', link.getAttribute('href') === '#biografiko');
         });
       }
 
@@ -1819,7 +1815,7 @@
         brandHome.addEventListener('click', goHome);
       }
 
-      document.querySelectorAll('a[href="#archiki"]').forEach(function (el) {
+      document.querySelectorAll('a[href="#biografiko"]').forEach(function (el) {
         if (el !== brandHome) {
           el.addEventListener('click', goHome);
         }
